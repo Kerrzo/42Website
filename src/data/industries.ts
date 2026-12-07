@@ -18,6 +18,7 @@ export const industries: Industry[] = [
         overview: "/industries/commercial-real-estate/",
         work: [
             { name: "Connecting People to Workplace", href: "/what-we-do/connecting-people-to-workplace/" },
+            { name: "Business Context Intelligence", href: "/what-we-do/amica-ai/" },
             { name: "A Brand That Feels Like a Friend", href: "/what-we-do/a-brand-that-feels-like-a-friend/" },
         ],
     },

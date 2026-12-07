@@ -2556,6 +2556,11 @@ body:has(.mobile-menu.active) .main-menu.header-show-background {
     gap: 60px;
 }
 
+/* Three columns: a single card left on the last row sits in the middle column */
+@media (min-width: 1201px) {
+    .work-grid > .work-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
+
 /* Responsive grid tweaks for more breathing room */
 @media (max-width: 1200px) {
 

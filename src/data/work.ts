@@ -7,10 +7,10 @@ export const allWorkItems = [
         alt: "Building Restaurants of the Future",
     },
     {
-        slug: "a-brand-that-feels-like-a-friend",
-        title: "A Brand That Feels Like a Friend",
-        image: "/images/work/image-amica-branding.webp",
-        alt: "A Brand That Feels Like a Friend",
+        slug: "amica-ai",
+        title: "Business Context Intelligence",
+        image: "/images/work/image-amica-ai.webp",
+        alt: "Business Context Intelligence",
     },
     {
         slug: "connecting-people-to-workplace",
@@ -23,6 +23,12 @@ export const allWorkItems = [
         title: "Putting the Intelligence in AI",
         image: "/images/whatwedo/engageplus.webp",
         alt: "Putting the Intelligence in AI",
+    },
+    {
+        slug: "a-brand-that-feels-like-a-friend",
+        title: "A Brand That Feels Like a Friend",
+        image: "/images/work/image-amica-branding.webp",
+        alt: "A Brand That Feels Like a Friend",
     },
     {
         slug: "the-magic-of-theatre-at-home",

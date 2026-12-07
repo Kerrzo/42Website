@@ -5,15 +5,17 @@ interface Props {
     problems: string[];
     builds: string[];
     connects: string[];
+    // Column labels, for pages that use the diagram for something other than an industry
+    labels?: [string, string, string];
 }
-const { problems, builds, connects } = Astro.props;
+const { problems, builds, connects, labels = ["Problems we solve", "What we can build", "What it connects to"] } = Astro.props;
 ---
 
 <div class="wwd" data-wwd>
     <svg class="wwd-lines" aria-hidden="true"></svg>
 
     <div class="wwd-col wwd-col--in">
-        <h3 class="wwd-label">Problems we solve</h3>
+        <h3 class="wwd-label">{labels[0]}</h3>
         <ul>
             {problems.map((p) => <li class="wwd-node" data-side="in">{p}</li>)}
         </ul>
@@ -21,14 +23,14 @@ const { problems, builds, connects } = Astro.props;
 
     <div class="wwd-hub" data-hub>
         <span class="wwd-ring" aria-hidden="true"></span>
-        <h3 class="wwd-label wwd-label--hub">What we can build</h3>
+        <h3 class="wwd-label wwd-label--hub">{labels[1]}</h3>
         <ul>
             {builds.map((b) => <li>{b}</li>)}
         </ul>
     </div>
 
     <div class="wwd-col wwd-col--out">
-        <h3 class="wwd-label">What it connects to</h3>
+        <h3 class="wwd-label">{labels[2]}</h3>
         <ul>
             {connects.map((c) => <li class="wwd-node" data-side="out">{c}</li>)}
         </ul>
@@ -96,7 +98,8 @@ const { problems, builds, connects } = Astro.props;
                     dot.setAttribute("class", "wwd-dot");
                     const m = document.createElementNS(NS, "animateMotion");
                     m.setAttribute("dur", "3.6s");
-                    m.setAttribute("begin", `${(i * 0.55).toFixed(2)}s`);
+                    // A negative start puts each dot mid-path at once, so none waits at the SVG origin (top left)
+                    m.setAttribute("begin", `-${(i * 0.55).toFixed(2)}s`);
                     m.setAttribute("repeatCount", "indefinite");
                     m.setAttribute("path", d);
                     m.setAttribute("keyPoints", "0;1");

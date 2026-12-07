@@ -1,0 +1,849 @@
+/* Amica AI case study. Builds on amica.css; the diagram comes from service-pages.css (.wwd).
+   The page itself stays in 42 Interactive colours. Only the charts, the chat demo window,
+   the diagram and the build track use the Amica brand colours (Ocean, Sunset, Golden, Olive). */
+
+.aai-page {
+    /* Amica brand guide: Ocean, Desert, Sky, Beach, plus their lighter tints and gradient stops */
+    --amica-ocean: #00676c;
+    --amica-teal: #338589;
+    --amica-teal-light: #7fb3b5;
+    --amica-sunset: #cf5530;
+    --amica-coral: #d97759;
+    --amica-golden: #f5af45;
+    --amica-sky-light: #f7bf6a;
+    --amica-rust: #a64426;
+    --amica-beach: #a86e49;
+    --amica-cream: #fdf3e6;
+    --sp-blue: #7fa0e5;
+    --aai-line: rgba(255, 255, 255, 0.14);
+}
+
+.aai-center { text-align: center; }
+
+.aai-h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1.1;
+    text-align: center;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* ---------- Problem ---------- */
+.aai-problem { padding: 80px 0 120px; }
+
+.aai-problem__inner {
+    max-width: 1040px;
+    text-align: center;
+}
+
+.aai-problem h2,
+.aai-result__box h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.15;
+    color: #f2f2f2;
+    margin: 0 0 24px;
+}
+
+.aai-problem h2 { text-wrap: balance; }
+
+.aai-problem p,
+.aai-result__box p {
+    text-wrap: pretty;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 auto;
+    max-width: 680px;
+}
+
+/* ---------- Demo ---------- */
+.aai-demo {
+    padding: 120px 0;
+    background:
+        radial-gradient(ellipse 60% 60% at 50% 40%, rgba(42, 42, 252, 0.35), rgba(42, 42, 252, 0) 70%),
+        #0e1026;
+}
+
+.aai-chat {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1000px;
+    margin: 56px auto 0;
+    align-items: start;
+}
+
+.aai-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aai-tab {
+    position: relative;
+    padding: 16px 20px;
+    border: 1px solid var(--aai-line);
+    border-radius: 10px;
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.aai-tab:hover { color: #ffffff; border-color: rgba(127, 160, 229, 0.6); }
+
+.aai-tab.is-active {
+    color: #ffffff;
+    border-color: rgba(127, 160, 229, 0.8);
+    background: rgba(42, 42, 252, 0.22);
+}
+
+.aai-window {
+    min-height: 340px;
+    --aai-line: rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 60px rgba(42, 42, 252, 0.25);
+    overflow: hidden;
+}
+
+.aai-window__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--aai-line);
+}
+
+.aai-window__bar img { display: block; width: 28px; height: 28px; }
+
+.aai-window__bar em {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--amica-ocean);
+}
+
+.aai-panel { padding: 28px; }
+
+.aai-q {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 20px;
+}
+
+.aai-q span {
+    min-height: 1.4em;
+    padding: 12px 18px;
+    border-radius: 18px 18px 4px 18px;
+    background: var(--amica-sunset);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.aai-reply {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.aai-avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.aai-panel.is-active .aai-avatar { opacity: 1; transition-delay: 1.4s; }
+
+.aai-a {
+    max-width: 88%;
+    padding: 18px 20px;
+    border: 1px solid var(--aai-line);
+    border-radius: 18px 18px 18px 4px;
+    background: rgba(0, 103, 108, 0.07);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.aai-panel.is-active .aai-a { opacity: 1; transform: none; transition-delay: 1.4s; }
+
+.aai-a__body p {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1d2b2c;
+}
+
+/* "thinking" dots, then the answer */
+.aai-typing { display: inline-flex; gap: 5px; padding: 4px 0; }
+.aai-typing i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amica-ocean);
+    animation: aai-dot 1s ease-in-out infinite;
+}
+.aai-typing i:nth-child(2) { animation-delay: 0.15s; }
+.aai-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes aai-dot {
+    0%, 100% { opacity: 0.25; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+}
+
+.aai-a__body { display: none; }
+.aai-panel.is-answered .aai-typing { display: none; }
+.aai-panel.is-answered .aai-a__body { display: block; animation: aai-in 0.4s ease both; }
+
+@keyframes aai-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* chips */
+.aai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aai-chips li {
+    padding: 8px 16px;
+    border: 1px solid var(--amica-golden);
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #1d2b2c;
+    animation: aai-pop 0.4s ease both;
+    animation-delay: calc(0.2s + var(--i) * 0.12s);
+}
+
+@keyframes aai-pop {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: none; }
+}
+
+/* column chart */
+.aai-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 150px;
+    margin: 22px 0 0;
+    padding: 0 0 26px;
+    list-style: none;
+    border-bottom: 1px solid var(--aai-line);
+}
+
+.aai-bars li {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.aai-bars span {
+    display: block;
+    width: 100%;
+    height: var(--h);
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--amica-sky-light), var(--amica-teal));
+    transform-origin: bottom;
+    animation: aai-grow-y 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.2s + var(--i) * 0.1s);
+}
+
+.aai-bars em,
+.aai-rows em {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 13px;
+    color: rgba(29, 43, 44, 0.65);
+}
+
+.aai-bars em {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -24px;
+    text-align: center;
+}
+
+@keyframes aai-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* ranked rows */
+.aai-rows {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aai-rows li {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.aai-rows span {
+    display: block;
+    width: var(--h);
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--amica-sky-light), var(--amica-rust));
+    transform-origin: left;
+    animation: aai-grow-x 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.2s + var(--i) * 0.1s);
+}
+
+@keyframes aai-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.aai-note {
+    margin: 22px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- How it works (diagram) ---------- */
+.aai-how { padding: 120px 0 40px; }
+
+/* ---------- How we built it: a numbered track with a travelling pulse ---------- */
+.aai-build { padding: 120px 0; }
+
+.aai-flow {
+    --node: 64px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1240px;
+    margin: 56px auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.aai-flow::before,
+.aai-flow::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--node) / 2);
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    pointer-events: none;
+}
+
+.aai-flow::before {
+    background: linear-gradient(90deg, #338589, #8a9170, #f5af45, #d97759, #b45a4c);
+    opacity: 0.75;
+}
+
+.aai-flow::after {
+    width: 80px;
+    right: auto;
+    margin-top: -1px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(217, 119, 89, 0), var(--amica-coral) 55%, var(--amica-sky-light));
+    box-shadow: 0 0 14px rgba(245, 175, 69, 0.85);
+    animation: aai-pulse 5s linear infinite;
+}
+
+@keyframes aai-pulse {
+    0% { left: 10%; opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { left: calc(90% - 80px); opacity: 0; }
+}
+
+.aai-flow-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.aai-flow-node {
+    display: grid;
+    place-items: center;
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    background: var(--c);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 0 8px rgba(14, 16, 38, 0.85), 0 0 22px color-mix(in srgb, var(--c) 45%, transparent);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink, #ffffff);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.aai-flow-step:hover .aai-flow-node {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 8px rgba(14, 16, 38, 0.85), 0 0 32px color-mix(in srgb, var(--c) 80%, transparent);
+}
+
+/* One Amica brand colour per stage: Ocean, Forest, Sky, Desert, Plateau (lighter tints) */
+.aai-flow-step:nth-child(1) { --c: #338589; }
+.aai-flow-step:nth-child(2) { --c: #8a9170; }
+.aai-flow-step:nth-child(3) { --c: #f5af45; --ink: #2b1d0e; }
+.aai-flow-step:nth-child(4) { --c: #d97759; }
+.aai-flow-step:nth-child(5) { --c: #b45a4c; }
+
+.aai-flow-step h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 24px 0 0;
+}
+
+.aai-flow-step p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #e7e7e7;
+    margin: 10px 0 0;
+    max-width: 22ch;
+}
+
+/* ---------- Result ---------- */
+/* Full-width photo; the Amica AI messages sit over each phone and the result box floats between the two people */
+.aai-result { padding: 80px 0 0; }
+
+.aai-result__stage {
+    position: relative;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.aai-result__media { position: relative; }
+
+.aai-result__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1595 / 986;
+    object-fit: cover;
+}
+
+.aai-result__box {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: min(560px, 90%);
+    transform: translateX(-50%);
+    padding: 40px 44px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    background: rgba(14, 16, 38, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.aai-result__box h2 { font-size: 32px; margin-bottom: 18px; }
+.aai-result__box p { font-size: 16px; }
+.aai-result__box p.aai-more { margin-top: 16px; font-size: 15px; }
+
+/* Amica AI notifications over the phones */
+.aai-pop {
+    position: absolute;
+    bottom: 56%;
+    width: min(270px, 34%);
+    padding: 12px 14px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(0, 30, 32, 0.35);
+    opacity: 0;
+    transform: translate(var(--tx, -50%), 14px) scale(0.92);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* little tail pointing down to the phone */
+.aai-pop::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    background: #ffffff;
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+
+.aai-pop--left { left: 19.5%; }
+.aai-pop--right { left: 75%; }
+
+.aai-result.is-in .aai-pop { opacity: 1; transform: translate(var(--tx, -50%), 0) scale(1); }
+.aai-result.is-in .aai-pop--left { transition-delay: 0.3s; }
+.aai-result.is-in .aai-pop--right { transition-delay: 1.2s; }
+.aai-result.is-in .aai-pop--left { animation: aai-float 5s ease-in-out 1.2s infinite; }
+.aai-result.is-in .aai-pop--right { animation: aai-float 5s ease-in-out 2.4s infinite; }
+
+@keyframes aai-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+
+.aai-pop__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--amica-ocean);
+}
+
+.aai-pop__head img { width: 22px; height: 22px; display: block; }
+
+.aai-pop__text {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #1d2b2c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aai-pop { transition: none; }
+    .aai-result.is-in .aai-pop--left,
+    .aai-result.is-in .aai-pop--right { animation: none; }
+}
+
+/* Desktop: a tighter crop inside a rounded frame. Pop-up positions follow the crop
+   (visible width 86% of the photo, so the phones sit at about 14% and 79%) */
+@media (min-width: 1201px) {
+    .aai-result__stage { max-width: 1320px; padding: 0 40px; }
+    .aai-result__media { border-radius: 24px; overflow: hidden; }
+    .aai-result__photo { aspect-ratio: 1.4; object-position: 50% 45%; }
+    .aai-pop--left { left: 15%; }
+    .aai-pop--right { left: 79%; }
+}
+
+/* Smaller screens: the box would cover the faces, so it moves below the photo and overlaps its bottom edge */
+@media (max-width: 1200px) {
+    .aai-result__box {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        margin: -90px auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .aai-result { padding-top: 40px; }
+    .aai-result__photo { aspect-ratio: 4 / 3; object-position: 45% 50%; }
+    .aai-result__box { margin-top: -40px; padding: 28px 22px; }
+    .aai-result__box h2 { font-size: 26px; }
+    /* Phones: the notes sit just below each phone, pointing up, so they leave the faces clear */
+    .aai-pop { --tx: 0; width: 42%; padding: 8px 9px 9px; border-radius: 10px; bottom: auto; top: 57%; }
+    .aai-pop::after { bottom: auto; top: -6px; width: 12px; height: 12px; }
+    .aai-pop--left::after { left: 29%; }
+    .aai-pop--right::after { left: 60%; }
+    .aai-pop__head { font-size: 10px; gap: 5px; margin-bottom: 3px; }
+    .aai-pop__head img { width: 15px; height: 15px; }
+    .aai-pop__text { font-size: 11px; line-height: 1.3; }
+    .aai-pop--left { left: 2%; }
+    .aai-pop--right { left: auto; right: 2%; }
+}
+
+.aai-more a {
+    color: var(--sp-blue);
+    text-decoration: none;
+}
+
+.aai-more a:hover { text-decoration: underline; }
+.aai-more--go a::after { content: " \2192"; }
+
+@media (prefers-reduced-motion: reduce) {
+    .aai-flow::after { display: none; }
+    .aai-typing i,
+    .aai-chips li,
+    .aai-bars span,
+    .aai-rows span { animation: none; }
+    .aai-panel.is-active .aai-a,
+    .aai-panel.is-active .aai-avatar { transition-delay: 0s; }
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 900px) {
+    .aai-chat { grid-template-columns: 1fr; gap: 18px; }
+    .aai-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 -20px;
+        padding: 0 20px;
+    }
+    .aai-tabs::-webkit-scrollbar { display: none; }
+    .aai-tab { flex: 0 0 auto; padding: 12px 16px; font-size: 15px; }
+    .aai-window { min-height: 380px; }
+
+    .aai-flow {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        max-width: 480px;
+        text-align: left;
+    }
+    .aai-flow::before {
+        top: 0;
+        bottom: 0;
+        left: calc(var(--node) / 2);
+        right: auto;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(180deg, #338589, #8a9170, #f5af45, #d97759, #b45a4c);
+    }
+    .aai-flow::after { display: none; }
+    .aai-flow-step {
+        display: grid;
+        grid-template-columns: var(--node) 1fr;
+        column-gap: 20px;
+        align-items: start;
+    }
+    .aai-flow-node { grid-row: 1 / span 2; }
+    .aai-flow-step h3,
+    .aai-flow-step p { grid-column: 2; max-width: none; }
+    .aai-flow-step h3 { margin-top: 8px; }
+}
+
+@media (max-width: 768px) {
+    .aai-h2 { font-size: 34px; }
+    .aai-problem h2 { font-size: 28px; }
+    .aai-problem p { font-size: 16px; }
+    .aai-demo,
+    .aai-build { padding: 80px 0; }
+    .aai-how { padding: 80px 0 20px; }
+    .aai-panel { padding: 20px; }
+    .aai-a { max-width: calc(100% - 42px); }
+}
+
+/* ---------- Diagram recoloured in Amica brand colours ---------- */
+.aai-page .wwd-label { color: var(--amica-golden); }
+.aai-page .wwd-node {
+    border-color: rgba(127, 179, 181, 0.45);
+    background: rgba(51, 133, 137, 0.38);
+    color: #ffffff;
+}
+.aai-page .wwd-node:hover { border-color: var(--amica-golden); }
+.aai-page .wwd-col--out .wwd-node {
+    border-color: rgba(247, 191, 106, 0.45);
+    background: rgba(168, 110, 73, 0.42);
+}
+.aai-page .wwd-col--out .wwd-node:hover { border-color: var(--amica-sky-light); }
+.aai-page .wwd-hub {
+    border-color: var(--amica-golden);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(217, 119, 89, 0.75), rgba(207, 85, 48, 0) 70%),
+        linear-gradient(160deg, #00676c, #005256);
+    box-shadow: 0 0 70px rgba(245, 175, 69, 0.3);
+}
+.aai-page .wwd-label--hub,
+.aai-page .wwd-hub li { color: var(--amica-cream); }
+.aai-page .wwd-hub li + li { border-top-color: rgba(253, 243, 230, 0.14); }
+.aai-page .wwd-hub li::before { background: var(--amica-golden); box-shadow: 0 0 10px rgba(245, 175, 69, 0.9); }
+.aai-page .wwd-ring { border-color: var(--amica-sky-light); }
+.aai-page .wwd-path { stroke: rgba(247, 191, 106, 0.85); }
+.aai-page .wwd-end { fill: var(--amica-golden); }
+.aai-page .wwd-dot { fill: #ffffff; filter: drop-shadow(0 0 6px var(--amica-golden)); }
+
+/* ---------- Hero: Amica AI answers floating around her (charts are illustrative) ---------- */
+.aai-hero .aai-hero__photo { object-position: 50% 30%; }
+
+.aai-float {
+    position: absolute;
+    z-index: 2;
+    width: 250px;
+    padding: 12px 14px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 18px 44px rgba(0, 20, 22, 0.35);
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.aai-float--leases { left: calc(4% + 250px); top: 46%; }
+.aai-float--bookings { left: 57%; top: 13%; }
+.aai-float--space { left: 75%; top: 45%; }
+
+.aai-hero.is-in .aai-float { opacity: 1; transform: none; }
+.aai-hero.is-in .aai-float--leases { transition-delay: 0.2s; animation: aai-float 6s ease-in-out 1s infinite; }
+.aai-hero.is-in .aai-float--bookings { transition-delay: 0.8s; animation: aai-float 6s ease-in-out 1.8s infinite; }
+.aai-hero.is-in .aai-float--space { transition-delay: 1.4s; animation: aai-float 6s ease-in-out 2.6s infinite; }
+
+.aai-float .aai-pop__head { font-size: 12px; margin-bottom: 4px; }
+.aai-float .aai-pop__head img { width: 20px; height: 20px; }
+
+.aai-float__title {
+    display: block;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.3;
+    color: #1d2b2c;
+}
+
+/* mini column chart */
+.aai-mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 70px;
+    margin: 0;
+    padding: 0 0 18px;
+    list-style: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.aai-mini-bars li { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+
+.aai-mini-bars span {
+    display: block;
+    width: 100%;
+    height: var(--h);
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #f7bf6a, #338589);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.aai-hero.is-in .aai-mini-bars span { transform: scaleY(1); transition-delay: calc(0.6s + var(--i) * 0.1s); }
+
+.aai-mini-bars em,
+.aai-mini-days em {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    color: rgba(29, 43, 44, 0.6);
+}
+
+.aai-mini-bars em { position: absolute; left: 0; right: 0; bottom: -16px; text-align: center; }
+
+/* mini line chart */
+.aai-mini-line { display: block; width: 100%; height: 64px; overflow: visible; }
+
+.aai-mini-line__area { fill: url(#aai-area); opacity: 0; transition: opacity 0.8s ease; }
+
+.aai-mini-line__stroke {
+    fill: none;
+    stroke: #cf5530;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.4s ease;
+}
+
+.aai-hero.is-in .aai-mini-line__stroke { stroke-dashoffset: 0; transition-delay: 1.2s; }
+.aai-hero.is-in .aai-mini-line__area { opacity: 1; transition-delay: 1.8s; }
+
+.aai-mini-days { display: flex; justify-content: space-between; margin-top: 4px; }
+
+/* mini donut */
+.aai-donut-row { display: flex; align-items: center; gap: 14px; }
+
+.aai-donut { width: 72px; height: 72px; flex: 0 0 72px; transform: rotate(-90deg); }
+
+.aai-donut circle { fill: none; stroke-width: 6; }
+.aai-donut__track { stroke: rgba(0, 0, 0, 0.06); }
+
+.aai-donut__seg {
+    stroke: var(--c);
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: var(--off);
+    transition: stroke-dasharray 0.9s ease;
+}
+
+.aai-hero.is-in .aai-donut__seg { stroke-dasharray: var(--dash); transition-delay: calc(1.8s + var(--i) * 0.25s); }
+
+.aai-legend { margin: 0; padding: 0; list-style: none; }
+
+.aai-legend li {
+    position: relative;
+    padding-left: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #1d2b2c;
+}
+
+.aai-legend li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aai-float,
+    .aai-mini-bars span,
+    .aai-mini-line__stroke,
+    .aai-mini-line__area,
+    .aai-donut__seg { transition: none; }
+    .aai-hero.is-in .aai-float { animation: none; }
+}
+
+/* Tablet: less room beside her, so two answers */
+@media (max-width: 1200px) {
+    .aai-float--space { display: none; }
+    .aai-float--leases { left: 3%; }
+    .aai-float--bookings { left: auto; right: 4%; }
+}
+
+/* Phone: the photo is cropped to 4:3 around her, with two small answers either side */
+@media (max-width: 768px) {
+    .aai-hero .aai-hero__photo { aspect-ratio: 4 / 3; object-position: 38% 50%; }
+    .aai-float { width: 40%; padding: 7px 8px 9px; border-radius: 10px; }
+    /* scaled down and set at the bottom of the photo, just above the title, so they stay off her face */
+    .aai-float--leases { left: 2%; top: auto; bottom: 4%; scale: 0.78; transform-origin: bottom left; }
+    .aai-float--bookings { right: 2%; top: auto; bottom: 16%; width: 36%; scale: 0.78; transform-origin: bottom right; }
+    .aai-float .aai-pop__head { font-size: 9px; gap: 4px; margin-bottom: 2px; }
+    .aai-float .aai-pop__head img { width: 13px; height: 13px; }
+    .aai-float__title { font-size: 9.5px; margin-bottom: 5px; }
+    .aai-mini-bars { height: 46px; gap: 5px; padding-bottom: 13px; }
+    .aai-mini-bars em, .aai-mini-days em { font-size: 8px; }
+    .aai-mini-bars em { bottom: -12px; }
+    .aai-mini-line { height: 40px; }
+}

@@ -1,0 +1,386 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import CaseFacts from "../../components/CaseFacts.astro";
+import OtherWork from "../../components/OtherWork.astro";
+import WhatWeDo from "../../components/WhatWeDo.astro";
+
+// Example questions for the demo. Charts are illustrative shapes, not client figures.
+const demos = [
+    {
+        who: "Tenants",
+        question: "What's on in the precinct this week?",
+        answer: "Here is what's on this week, with dining and shopping close by and the workplace amenities you can book.",
+        kind: "chips",
+        items: ["Events", "Dining", "Shopping", "Amenities"],
+    },
+    {
+        who: "Property managers",
+        question: "Which leases are coming up for renewal?",
+        answer: "These leases come up for renewal over the next four quarters. Each one shows its floor area and space type.",
+        kind: "bars",
+        items: ["Q1", "Q2", "Q3", "Q4"],
+        heights: [45, 80, 35, 60],
+    },
+    {
+        who: "Service managers",
+        question: "Which bookable spaces are used most?",
+        answer: "Meeting rooms are booked most. Demand builds through the week and peaks mid-week.",
+        kind: "bars",
+        items: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        heights: [40, 70, 90, 75, 35],
+    },
+    {
+        who: "Operations teams",
+        question: "Where is maintenance work concentrated?",
+        answer: "Most permit and maintenance activity sits in a few zones. Here they are, ranked.",
+        kind: "rows",
+        items: ["Zone A", "Zone B", "Zone C", "Zone D"],
+        heights: [90, 65, 40, 20],
+    },
+];
+
+const steps = [
+    { title: "Connect the data", text: "Linked the assistant to Amica's business knowledge and operational data." },
+    { title: "Add business context", text: "Mapped the words property teams use to the right terms and fields in the data." },
+    { title: "Search and analyse", text: "Built conversational search and analytical queries into one experience." },
+    { title: "Explain the answer", text: "Designed answers that explain findings and show supporting figures." },
+    { title: "Tailor access", text: "Gave each audience the information it needs, and only that." },
+];
+---
+
+<BaseLayout
+    title="Amica AI – An Assistant for Commercial Property Data | 42 Interactive"
+    description="We built Amica AI inside the Amica platform. Tenants and property teams ask questions in plain language and get answers from the data they can access."
+    bodyClass="amica-page aai-page"
+    additionalStyles={["/css/amica.css", "/css/service-pages.css", "/css/amica-ai.css"]}
+>
+    <Header activePage="what-we-do" />
+
+    <main class="main-content">
+        <!-- HERO -->
+        <section class="amica-hero section-hero fade-in" data-theme="dark">
+            <div class="hero-bg-mask aai-hero" data-hero>
+                <img
+                    src="/images/work/amica/image-amica-ai-hero.webp"
+                    alt="A property manager smiles at answers on her screen in a bright office"
+                    class="hero-bg-image aai-hero__photo"
+                    width="1913"
+                    height="822"
+                />
+
+                <!-- Amica AI answers floating around her: illustrative shapes, no client figures -->
+                <div class="aai-float aai-float--leases" aria-hidden="true">
+                    <span class="aai-pop__head"><img src="/images/work/amica/amica-ai-logo.svg" alt="" width="20" height="20" />Amica AI</span>
+                    <span class="aai-float__title">Leases up for renewal</span>
+                    <ul class="aai-mini-bars">
+                        <li style="--h:45%; --i:0"><span></span><em>Q1</em></li>
+                        <li style="--h:85%; --i:1"><span></span><em>Q2</em></li>
+                        <li style="--h:35%; --i:2"><span></span><em>Q3</em></li>
+                        <li style="--h:60%; --i:3"><span></span><em>Q4</em></li>
+                    </ul>
+                </div>
+
+                <div class="aai-float aai-float--bookings" aria-hidden="true">
+                    <span class="aai-pop__head"><img src="/images/work/amica/amica-ai-logo.svg" alt="" width="20" height="20" />Amica AI</span>
+                    <span class="aai-float__title">Meeting room bookings this week</span>
+                    <svg class="aai-mini-line" viewBox="0 0 200 70" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="aai-area" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#338589" stop-opacity="0.35" />
+                                <stop offset="1" stop-color="#338589" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path class="aai-mini-line__area" d="M0,52 C25,48 35,30 55,28 S90,8 105,10 S140,22 155,30 S185,50 200,46 L200,70 L0,70 Z" />
+                        <path class="aai-mini-line__stroke" pathLength="100" d="M0,52 C25,48 35,30 55,28 S90,8 105,10 S140,22 155,30 S185,50 200,46" />
+                    </svg>
+                    <span class="aai-mini-days"><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em></span>
+                </div>
+
+                <div class="aai-float aai-float--space" aria-hidden="true">
+                    <span class="aai-pop__head"><img src="/images/work/amica/amica-ai-logo.svg" alt="" width="20" height="20" />Amica AI</span>
+                    <span class="aai-float__title">Floor area by space type</span>
+                    <div class="aai-donut-row">
+                        <svg class="aai-donut" viewBox="0 0 42 42">
+                            <circle class="aai-donut__track" cx="21" cy="21" r="15.9" />
+                            <circle class="aai-donut__seg" cx="21" cy="21" r="15.9" pathLength="100" style="--dash:55 45; --off:0; --c:#338589; --i:0" />
+                            <circle class="aai-donut__seg" cx="21" cy="21" r="15.9" pathLength="100" style="--dash:27 73; --off:-55; --c:#f5af45; --i:1" />
+                            <circle class="aai-donut__seg" cx="21" cy="21" r="15.9" pathLength="100" style="--dash:18 82; --off:-82; --c:#d97759; --i:2" />
+                        </svg>
+                        <ul class="aai-legend">
+                            <li style="--c:#338589">Office</li>
+                            <li style="--c:#f5af45">Retail</li>
+                            <li style="--c:#d97759">Amenities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-info">
+                <div class="hero-text-box">
+                    <h1 class="hero-title">Amica AI</h1>
+                </div>
+            </div>
+        </section>
+
+        <CaseFacts client="International Towers" built="An AI assistant inside the Amica platform that answers questions from property data" industry="Commercial real estate" industryHref="/industries/commercial-real-estate/" />
+
+        <!-- INTRO -->
+        <section class="section-intro fade-in" data-theme="dark">
+            <p class="intro-label">WHAT WE'VE DONE</p>
+            <p class="intro-text">
+                We <span class="bold">built Amica AI</span>, an assistant inside the Amica platform.<br />
+                People <span class="bold">ask in plain language</span> and get answers from the
+                information <span class="bold">they have access to</span>.
+            </p>
+        </section>
+
+        <!-- THE PROBLEM -->
+        <section class="aai-problem fade-in" data-theme="dark">
+            <div class="section-inner aai-problem__inner">
+                <div class="section-label">THE PROBLEM</div>
+                <h2>A whole property business in one platform.<br />How do people get answers faster?</h2>
+                <p>
+                    Amica spans property management, tenant engagement and building operations.
+                    Leases, floor areas, events, bookings, services, access permits and maintenance
+                    all sit in one platform, each with its own terms and data. Finding an answer
+                    often meant looking in several places. We wanted people to get answers faster
+                    across all of it, and property teams to spot patterns in their operational data.
+                </p>
+            </div>
+        </section>
+
+        <!-- DEMO: one question per audience -->
+        <section class="aai-demo" data-theme="dark">
+            <div class="section-inner">
+                <div class="section-label aai-center">ONE ASSISTANT, FOUR AUDIENCES</div>
+                <h2 class="aai-h2">Ask It Anything</h2>
+
+                <div class="aai-chat" data-demo>
+                    <div class="aai-tabs" role="tablist" aria-label="Choose an audience">
+                        {demos.map((d, i) => (
+                            <button
+                                class={`aai-tab${i === 0 ? " is-active" : ""}`}
+                                role="tab"
+                                aria-selected={i === 0 ? "true" : "false"}
+                                aria-controls={`aai-panel-${i}`}
+                                id={`aai-tab-${i}`}
+                                data-tab={i}
+                            >
+                                {d.who}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div class="aai-window">
+                        <div class="aai-window__bar">
+                            <img src="/images/work/amica/amica-ai-logo.svg" alt="" width="28" height="28" />
+                            <em>Amica AI</em>
+                        </div>
+                        {demos.map((d, i) => (
+                            <div
+                                class={`aai-panel${i === 0 ? " is-active" : ""}`}
+                                role="tabpanel"
+                                id={`aai-panel-${i}`}
+                                aria-labelledby={`aai-tab-${i}`}
+                                hidden={i !== 0}
+                            >
+                                <p class="aai-q"><span data-type={d.question}>{d.question}</span></p>
+                                <div class="aai-reply">
+                                <img class="aai-avatar" src="/images/work/amica/amica-ai-logo.svg" alt="" width="32" height="32" />
+                                <div class="aai-a">
+                                    <span class="aai-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <div class="aai-a__body">
+                                        <p>{d.answer}</p>
+                                        {d.kind === "chips" && (
+                                            <ul class="aai-chips">
+                                                {d.items.map((it, j) => <li style={`--i:${j}`}>{it}</li>)}
+                                            </ul>
+                                        )}
+                                        {d.kind === "bars" && (
+                                            <ul class="aai-bars" aria-hidden="true">
+                                                {d.items.map((it, j) => (
+                                                    <li style={`--h:${d.heights![j]}%; --i:${j}`}><span></span><em>{it}</em></li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                        {d.kind === "rows" && (
+                                            <ul class="aai-rows" aria-hidden="true">
+                                                {d.items.map((it, j) => (
+                                                    <li style={`--h:${d.heights![j]}%; --i:${j}`}><em>{it}</em><span></span></li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <p class="aai-note">Example questions. The charts show the kind of answer, not client figures.</p>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS: who asks -> Amica AI -> what it draws on -->
+        <section class="aai-how" data-theme="dark">
+            <div class="section-inner">
+                <h2 class="aai-h2">How It Works</h2>
+                <WhatWeDo
+                    labels={["Who asks", "Amica AI", "What it draws on"]}
+                    problems={[
+                        "Tenants: what's on, dining, shopping and amenities",
+                        "Property managers: floor areas, space types and lease renewals",
+                        "Service managers: which services and spaces are used most",
+                        "Operations teams: permit activity and maintenance hot spots",
+                    ]}
+                    builds={[
+                        "Business context layer",
+                        "Conversational search",
+                        "Analytical queries",
+                        "Answers with supporting figures",
+                        "Access by audience",
+                    ]}
+                    connects={[
+                        "Amica business knowledge",
+                        "Leases, floor areas and space types",
+                        "Services and bookings",
+                        "Access permits",
+                        "Maintenance work",
+                    ]}
+                />
+            </div>
+        </section>
+
+        <!-- HOW WE BUILT IT -->
+        <section class="aai-build" data-theme="dark">
+            <div class="section-inner">
+                <h2 class="aai-h2">How We Built It</h2>
+                <ol class="aai-flow">
+                    {steps.map((s, i) => (
+                        <li class="aai-flow-step">
+                            <span class="aai-flow-node">{String(i + 1).padStart(2, "0")}</span>
+                            <h3>{s.title}</h3>
+                            <p>{s.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+
+        <!-- RESULT: photo with Amica AI messages over each phone, result box floating between them -->
+        <section class="aai-result" data-theme="dark" data-result>
+            <div class="aai-result__stage">
+                <div class="aai-result__media">
+                <img
+                    class="aai-result__photo"
+                    src="/images/work/amica/image-amica-ai-result.webp"
+                    alt="An office worker and a contractor stand back to back by the harbour, each smiling at a phone"
+                    loading="lazy"
+                    width="1595"
+                    height="986"
+                />
+                <div class="aai-pop aai-pop--left" aria-hidden="true">
+                    <span class="aai-pop__head"><img src="/images/work/amica/amica-ai-logo.svg" alt="" width="22" height="22" />Amica AI</span>
+                    <span class="aai-pop__text">I've booked a meeting room for you on Thursday, 1 pm.</span>
+                </div>
+                <div class="aai-pop aai-pop--right" aria-hidden="true">
+                    <span class="aai-pop__head"><img src="/images/work/amica/amica-ai-logo.svg" alt="" width="22" height="22" />Amica AI</span>
+                    <span class="aai-pop__text">Your access permit has been approved.</span>
+                </div>
+                </div>
+
+                <div class="aai-result__box">
+                    <div class="section-label">THE RESULT</div>
+                    <h2>One place to ask, compare and explore.</h2>
+                    <p>
+                        Amica AI gives people a single place to ask questions, compare activity and explore
+                        what's changing across a large body of property data. It shows how we combine
+                        interaction design, data integration and AI development inside an existing product.
+                    </p>
+                    <p class="aai-more aai-more--go">
+                        <a href="/ai/">Explore our AI services</a>
+                    </p>
+                    <p class="aai-more">
+                        See also: <a href="/what-we-do/connecting-people-to-workplace/">the Amica platform case study</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <OtherWork currentSlug="amica-ai" />
+
+    <Footer />
+
+    <script>
+        // Demo: cycle through the audiences. Each turn types the question, shows a short
+        // "thinking" pause, then reveals the answer. Click a tab to jump to it.
+        const root = document.querySelector<HTMLElement>("[data-demo]");
+        if (root) {
+            const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const tabs = [...root.querySelectorAll<HTMLButtonElement>(".aai-tab")];
+            const panels = [...root.querySelectorAll<HTMLElement>(".aai-panel")];
+            let current = 0;
+            let timers: number[] = [];
+            let inView = false;
+
+            const clear = () => { timers.forEach(clearTimeout); timers = []; };
+            const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+
+            const show = (n: number, auto: boolean) => {
+                clear();
+                current = n;
+                tabs.forEach((t, i) => {
+                    t.classList.toggle("is-active", i === n);
+                    t.setAttribute("aria-selected", String(i === n));
+                });
+                panels.forEach((p, i) => {
+                    p.hidden = i !== n;
+                    p.classList.remove("is-active", "is-answered");
+                });
+                const panel = panels[n];
+                const q = panel.querySelector<HTMLElement>("[data-type]")!;
+                const text = q.dataset.type!;
+
+                if (reduce) {
+                    q.textContent = text;
+                    panel.classList.add("is-active", "is-answered");
+                    return;
+                }
+
+                q.textContent = "";
+                requestAnimationFrame(() => panel.classList.add("is-active"));
+                [...text].forEach((_, i) => later(() => { q.textContent = text.slice(0, i + 1); }, 300 + i * 32));
+                const typed = 300 + text.length * 32;
+                later(() => panel.classList.add("is-answered"), typed + 900);
+                if (auto) later(() => { if (inView) show((n + 1) % panels.length, true); }, typed + 6200);
+            };
+
+            tabs.forEach((t, i) => t.addEventListener("click", () => show(i, true)));
+
+            // Start when the demo scrolls into view; pause when it leaves
+            new IntersectionObserver(([e]) => {
+                const was = inView;
+                inView = e.isIntersecting;
+                if (inView && !was) show(current, true);
+                if (!inView) clear();
+            }, { threshold: 0.35 }).observe(root);
+        }
+
+        // Hero: the Amica AI answers pop in around her once the page loads
+        const hero = document.querySelector<HTMLElement>("[data-hero]");
+        if (hero) requestAnimationFrame(() => setTimeout(() => hero.classList.add("is-in"), 300));
+
+        // Result: the two Amica AI messages pop up over the phones when the photo comes into view
+        const result = document.querySelector<HTMLElement>("[data-result]");
+        if (result) {
+            new IntersectionObserver(([e], obs) => {
+                if (e.isIntersecting) {
+                    result.classList.add("is-in");
+                    obs.disconnect();
+                }
+            }, { threshold: 0.3 }).observe(result);
+        }
+    </script>
+</BaseLayout>
