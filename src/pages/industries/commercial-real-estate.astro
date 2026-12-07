@@ -6,7 +6,7 @@ import IndustryPage from "../../components/IndustryPage.astro";
 
 <IndustryPage
     title="Commercial Property Technology Partner Sydney | 42 Interactive"
-    description="42 Interactive builds connected workplace platforms, digital access permits, loyalty and content portals for commercial property, including International Towers in Sydney."
+    description="42 Interactive builds connected workplace platforms, digital access permits and loyalty for commercial property, including International Towers in Sydney."
     heading="Technology for Commercial Property"
     path="/industries/commercial-real-estate/"
     crumbName="Commercial Real Estate"
@@ -51,6 +51,52 @@ import IndustryPage from "../../components/IndustryPage.astro";
         { name: "Software Development", href: "/services/#software-development" },
         { name: "Interaction Design", href: "/services/#interaction-design" },
         { name: "Creative Technology", href: "/services/#creative-technology" },
+    ]}
+    sections={[
+        {
+            id: "tenant-experience",
+            feature: {
+                image: "/images/work/amica/image-amica-background.webp",
+                alt: "A person walking through the lobby at International Towers, past digital information screens",
+            },
+            heading: "Tenant experience platforms for commercial buildings",
+            paragraphs: [
+                "42 Interactive designs and develops tenant experience platforms for commercial property owners and managers. We bring building services, access, parking, precinct information and tenant engagement into a digital experience tailored to the way your buildings operate.",
+                'For International Towers at Barangaroo, we helped create Amica, a connected workplace platform for tenants, retailers and visitors. It brought together workplace services, access and mobility, and a precinct loyalty experience.',
+                '<a href="/what-we-do/connecting-people-to-workplace/">See how Amica connects people to the workplace</a>',
+            ],
+        },
+        {
+            id: "contractor-access-permits",
+            feature: {
+                image: "/images/industries/cre-parking.jpg",
+                alt: "A driver using a phone to enter a building car park",
+                flip: true,
+            },
+            heading: "Digital contractor access permits and approvals",
+            paragraphs: [
+                "We help property teams move contractor access permits into a digital workflow. Tenants can submit work details and supporting documents, invite contractors to provide their credentials, and give building teams one place to review requests and track approvals.",
+                'At International Towers, tenants could submit and update permit requests through the partner portal. Authorised building teams could review scheduled work in a calendar and use the records to coordinate contractor access with security.',
+                '<a href="/blog/digitising-a-high-rise-commercial-buildings-access-permit/">See the International Towers digital access-permit project</a>',
+            ],
+        },
+        {
+            id: "talk-to-us",
+            callout: true,
+            heading: "Running a commercial building or precinct?",
+            paragraphs: [
+                "We would like to hear about your operations and your tenant engagement challenges. That might be how access and contractor approvals are handled, how tenants find services and information, or how you keep precinct content current across buildings and tenancies.",
+                "Tell us what slows your team down or frustrates your tenants. We will say honestly what is possible and what a first step could look like.",
+            ],
+            cta: "Let's talk about your building",
+        },
+    ]}
+    backdrops={[
+        {
+            target: "hero",
+            image: "/images/industries/cre-workplace.jpg",
+            alt: "Tenants and visitors meeting in a high-rise workplace overlooking the harbour",
+        },
     ]}
     articleSlugs={[
         "digitising-a-high-rise-commercial-buildings-access-permit",

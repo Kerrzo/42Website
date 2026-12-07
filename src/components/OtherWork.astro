@@ -1,69 +1,26 @@
 ---
+import { allWorkItems } from "../data/work";
+
 interface Props {
     currentSlug: string;
 }
 
 const { currentSlug } = Astro.props;
 
-// All work items with their data
-const allWorkItems = [
-    {
-        slug: "building-restaurants-of-the-future",
-        title: "Building Restaurants of The Future",
-        image: "/images/work/image-redrooster.webp",
-        alt: "Building Restaurants of The Future",
-    },
-    {
-        slug: "a-brand-that-feels-like-a-friend",
-        title: "A Brand That Feels Like a Friend",
-        image: "/images/work/image-amica-branding.webp",
-        alt: "A Brand That Feels Like a Friend",
-    },
-    {
-        slug: "connecting-people-to-workplace",
-        title: "Connecting People to workplace",
-        image: "/images/work/image-amica.webp",
-        alt: "Connecting People to workplace",
-    },
-    {
-        slug: "putting-the-intelligence-in-ai",
-        title: "Putting the Intelligence in AI",
-        image: "/images/whatwedo/engageplus.webp",
-        alt: "Putting the Intelligence in AI",
-    },
-    {
-        slug: "the-magic-of-theatre-at-home",
-        title: "The Magic of Theatre at home",
-        image: "/images/work/image-bovr.webp",
-        alt: "The Magic of Theatre at home",
-    },
-    {
-        slug: "a-better-way-to-manage-pain",
-        title: "A Better Way to Manage Pain",
-        image: "/images/work/image-nt.webp",
-        alt: "A Better Way to Manage Pain",
-    },
-    {
-        slug: "immortalising-creativity",
-        title: "Immortalising<br />Creativity",
-        image: "/images/work/image-wrg.webp",
-        alt: "Immortalising Creativity",
-    },
-    {
-        slug: "putting-smiles-on-peoples-faces",
-        title: "Putting Smiles<br />on Peoples Faces",
-        image: "/images/work/image-vivid.webp",
-        alt: "Putting Smiles on Peoples Faces",
-    },
-    {
-        slug: "bringing-products-to-life",
-        title: "Bringing Products to Life",
-        image: "/images/work/image-latham.webp",
-        alt: "Bringing Products to Life",
-    },
-];
-
 // Filter out current page
+// Back-link from each case study to the matching service section on /services/
+const serviceLinks: Record<string, { name: string; href: string }> = {
+    "putting-smiles-on-peoples-faces": { name: "creative technology", href: "/services/#creative-technology" },
+    "bringing-products-to-life": { name: "creative technology", href: "/services/#creative-technology" },
+    "immortalising-creativity": { name: "creative technology", href: "/services/#creative-technology" },
+    "a-better-way-to-manage-pain": { name: "creative technology", href: "/services/#creative-technology" },
+    "the-magic-of-theatre-at-home": { name: "creative technology", href: "/services/#creative-technology" },
+    "building-restaurants-of-the-future": { name: "interaction design", href: "/services/#interaction-design" },
+    "connecting-people-to-workplace": { name: "interaction design", href: "/services/#interaction-design" },
+    "a-brand-that-feels-like-a-friend": { name: "interaction design", href: "/services/#interaction-design" },
+};
+const serviceLink = serviceLinks[currentSlug];
+
 const otherWorkItems = allWorkItems.filter((item) => item.slug !== currentSlug);
 ---
 
@@ -71,6 +28,11 @@ const otherWorkItems = allWorkItems.filter((item) => item.slug !== currentSlug);
     <div class="section-inner">
         <div class="section-header">
             <h2 class="section-title">Our Work</h2>
+            {serviceLink && (
+                <p class="other-work-service">
+                    <a href={serviceLink.href}>See our {serviceLink.name} services</a>
+                </p>
+            )}
         </div>
 
         <!-- Work Grid -->

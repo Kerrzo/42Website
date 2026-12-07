@@ -13,7 +13,11 @@
                 e.preventDefault();
                 
                 // Open default email app with mailto link
-                window.location.href = 'mailto:hello@42interactive.com';
+                // Use the button's own subject, else name the page the visitor was on
+                const pageName = document.title.replace(/\s*\|\s*42 Interactive\s*$/, '');
+                const subject = button.dataset.subject || ('Enquiry from ' + pageName);
+                window.location.href = 'mailto:hello@42interactive.com' +
+                    (subject ? '?subject=' + encodeURIComponent(subject) : '');
             });
         });
         

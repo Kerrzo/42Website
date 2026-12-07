@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import GradientBackground from "../../components/GradientBackground.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import IndustryList from "../../components/IndustryList.astro";
 import { breadcrumbGraph } from "../../data/schema";
@@ -15,11 +16,12 @@ const crumbs = [
 
 <BaseLayout
     title="Industries We Work In | 42 Interactive"
-    description="Where 42 Interactive has delivered work: commercial real estate, quick service restaurants, healthcare, arts and culture, theatre, building products and strategy consulting."
+    description="Where 42 Interactive has delivered work: commercial real estate, quick service restaurants, healthcare, arts, theatre, building products and consulting."
     additionalStyles={["/css/service-pages.css"]}
-    bodyClass="sp-page"
+    bodyClass="sp-page sp-has-bg"
     jsonLd={breadcrumbGraph(crumbs)}
 >
+    <GradientBackground />
     <Header activePage="services" />
 
     <main class="main-content">
@@ -43,7 +45,7 @@ const crumbs = [
             <p class="intro-text sp-sub">
                 Tell us about it. Our services are not limited to these sectors.
             </p>
-            <button class="footer-button">Let's Talk</button>
+            <button class="footer-button" data-subject="Industries enquiry">Let's Talk</button>
         </section>
     </main>
 

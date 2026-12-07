@@ -103,6 +103,7 @@ const services = [
         stage: "Prove it",
         visual: visualProve,
         title: "AI Proof of Concept & Prototyping",
+        href: "#proof-of-concept",
         text: "We build a working prototype and test it with your people on real tasks, so you can decide before you invest.",
         items: [
             "Rapid, working prototypes",
@@ -304,7 +305,7 @@ const clients = [
 
         <!-- SERVICES + HOW WE BUILD -->
         <section class="eai-advisory" data-theme="dark">
-            <h2 class="eai-title">What We Offer</h2>
+            <h2 class="eai-title">What We Do in AI</h2>
             <p class="intro-text eai-lead">
                 Three ways we help, from working out where AI fits to putting it
                 to work every day.
@@ -320,7 +321,7 @@ const clients = [
                                     <span>{s.num}</span>
                                     {s.stage}
                                 </p>
-                                <h3 class="eai-svc-title">{s.title}</h3>
+                                <h3 class="eai-svc-title">{s.href ? <a class="eai-svc-title-link" href={s.href}>{s.title}</a> : s.title}</h3>
                                 <p class="eai-svc-text">{s.text}</p>
                             </div>
                             <ul class="eai-svc-items">
@@ -333,15 +334,19 @@ const clients = [
                 }
             </ol>
 
-            <h2 class="eai-title eai-title--engineering">
-                Agentic AI Built Around Your Workflow
-            </h2>
+            <h2 class="eai-title eai-title--engineering">How We Do AI</h2>
             <p class="intro-text eai-lead">
+                Two things shape every project. We build the agent around a
+                real workflow, and we build it to be trusted, so your team can
+                rely on it every day and not only in a demo.
+            </p>
+            <p class="intro-label eai-label">01 · Built around your workflow</p>
+            <h3 class="eai-how-sub">Agentic AI Built Around Your Workflow</h3>
+            <p class="intro-text eai-how-text">
                 We start with how your business works, not with the technology.
                 Every agent is shaped around a real workflow and designed to
                 help your team get more from AI.
             </p>
-            <p class="intro-label eai-label">How we build</p>
             <ol class="eai-flow">
                 {
                     approach.map((a, i) => (
@@ -360,6 +365,7 @@ const clients = [
 
         <!-- TRUST -->
         <section class="eai-principles" data-theme="light">
+            <p class="intro-label eai-principles-label">02 · Built to be trusted</p>
             <h2 class="eai-title eai-principles-title">
                 Built to Be Trusted,<br />Not Just Demoed
             </h2>
@@ -380,6 +386,70 @@ const clients = [
                         </div>
                     ))
                 }
+            </div>
+        </section>
+
+        <!-- WHERE TO START: the pilot offer -->
+        <section class="eai-pilot" data-theme="dark">
+            <p class="intro-label eai-label">03 · Where to start</p>
+            <div class="eai-poc" id="proof-of-concept">
+                <h2 class="eai-title eai-poc-title">
+                    Test an AI Workflow With Your Team Before You Commit to a Full Build
+                </h2>
+                <p class="intro-text eai-lead">
+                    42 Interactive helps Sydney businesses work out where AI is
+                    worth using, build a working proof of concept and test it
+                    with staff. A pilot starts with
+                    <span class="bold">one repeatable task</span> and a clear
+                    decision about what the prototype needs to prove.
+                </p>
+                <p class="intro-label eai-label">What you get from the pilot</p>
+
+                <ol class="eai-poc-steps">
+                    <li>
+                        <span class="eai-poc-num">01</span>
+                        <h3>A workflow and success measures</h3>
+                        <p>Agree on the task, the people involved and the measures that matter, such as time per request, accuracy or how often staff need to intervene.</p>
+                    </li>
+                    <li>
+                        <span class="eai-poc-num">02</span>
+                        <h3>A prototype your team can use</h3>
+                        <p>Try it on representative tasks with agreed data access, connections and approvals.</p>
+                    </li>
+                    <li>
+                        <span class="eai-poc-num">03</span>
+                        <h3>A decision on what to do next</h3>
+                        <p>Review what worked and what still needs testing, then decide whether to build, narrow the scope or stop.</p>
+                    </li>
+                </ol>
+
+                <div class="eai-poc-rows">
+                    <div class="eai-poc-row">
+                        <p class="eai-poc-label">For example</p>
+                        <div>
+                            <p>
+                                When requests arrive by email and need to be entered in a CRM, a pilot could read the request, prepare a draft record and pass it to a team member for approval before anything is saved.
+                            </p>
+                            <p>
+                                We check which tools and data the prototype needs, what staff should review and when the workflow should stop and ask for help.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="eai-poc-row">
+                        <p class="eai-poc-label">How International Towers tested an AI use case</p>
+                        <div>
+                            <p>
+                                For the Amica commercial property platform, 42 Interactive developed an AI pilot to test whether staff could draw useful insights from shared knowledge, tenancy data and operational information. The pilot helped the team assess feasibility before investing in the full platform.
+                            </p>
+                            <a class="eai-client-link" href="/what-we-do/connecting-people-to-workplace/">
+                                See the International Towers workplace case study
+                                <img src="/images/ai/arrow.svg" alt="" width="18" height="20" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="footer-button eai-poc-button" data-subject="AI pilot enquiry">Let's talk about your AI idea</button>
             </div>
         </section>
 
@@ -468,7 +538,7 @@ const clients = [
                     could take off their plate and what the first step would
                     look like.
                 </p>
-                <button class="footer-button eai-cta-button">
+                <button class="footer-button eai-cta-button" data-subject="AI enquiry">
                     Let's Talk
                     <img src="/images/ai/arrow.svg" alt="" width="24.6329" height="26.9835" />
                 </button>

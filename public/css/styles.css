@@ -2844,3 +2844,18 @@ body:not(.animations-ready) .preview-description {
 @media (max-width: 480px) {
     .mobile-menu { padding: 92px 16px 40px; }
 }
+
+.other-work-service {
+    margin: 12px 0 0;
+    text-align: center;
+}
+
+.other-work-service a {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #1f3fbf;
+    text-decoration: none;
+}
+
+.other-work-service a::after { content: " \2192"; }
+.other-work-service a:hover { text-decoration: underline; }

@@ -1,0 +1,11 @@
+---
+// The Services page gradient, as a fixed background for the industry pages.
+---
+
+<div class="sp-bg" aria-hidden="true"><canvas data-gradient-bg></canvas></div>
+
+<script>
+    import { initGradientBackground } from "../scripts/gradient-stage.js";
+    const canvas = document.querySelector("canvas[data-gradient-bg]");
+    if (canvas) initGradientBackground(canvas as HTMLCanvasElement);
+</script>

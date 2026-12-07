@@ -26,7 +26,7 @@ export const industries: Industry[] = [
         text: "Online ordering, delivery, pickup and loyalty for Red Rooster, Oporto and Chicken Treat.",
         overview: "/industries/quick-service-restaurants/",
         work: [
-            { name: "Building Restaurants of The Future", href: "/what-we-do/building-restaurants-of-the-future/" },
+            { name: "Building Restaurants of the Future", href: "/what-we-do/building-restaurants-of-the-future/" },
         ],
     },
     {
@@ -41,7 +41,7 @@ export const industries: Industry[] = [
         text: "A digital twin of White Rabbit Gallery's collection, and an interactive artwork for VIVID Sydney 2019.",
         work: [
             { name: "Immortalising Creativity", href: "/what-we-do/immortalising-creativity/" },
-            { name: "Putting Smiles on Peoples Faces", href: "/what-we-do/putting-smiles-on-peoples-faces/" },
+            { name: "Putting Smiles on People's Faces", href: "/what-we-do/putting-smiles-on-peoples-faces/" },
         ],
     },
     {

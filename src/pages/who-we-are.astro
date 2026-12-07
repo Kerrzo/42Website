@@ -43,6 +43,7 @@ const parsePodcastDate = (dateString: string): Date => {
 
 // Get latest podcasts - sort all podcasts by date and get the latest ones
 const latestPodcasts = [...configData.podcasts]
+    .filter((podcast) => !configData.featuredPodcasts.includes(podcast.id))
     .map((podcast) => ({
         ...podcast,
         publishedDate: parsePodcastDate(podcast.date),
@@ -73,6 +74,7 @@ const featuredBlogs = (configData.featuredBlogs || [])
 
 // Get latest blogs - sort all blogs by publishedAt and get the latest ones
 const latestBlogs = [...blogPosts]
+    .filter((blog) => !(configData.featuredBlogs || []).includes(blog.slug))
     .sort((a, b) => b.publishedAtDate.getTime() - a.publishedAtDate.getTime())
     .slice(0, 3); // Get top 3 most recent
 
@@ -89,7 +91,7 @@ const formatDate = (dateString: string) => {
 
 <BaseLayout 
   title="Who We Are - 42 Interactive"
-    description="The story behind 42 Interactive, a Sydney creative technology studio that designs and develops web, app and AI experiences. Meet the team and see how we work."
+    description="The story behind 42 Interactive, a Sydney creative technology company that designs and develops web, app and AI experiences. Meet the team and see how we work."
     jsonLd={companyGraph()}
   bodyClass=""
 >
@@ -130,7 +132,7 @@ const formatDate = (dateString: string) => {
                 <div class="section-label">OUR HISTORY</div>
                 <div class="history-content">
                     <p class="history-text">
-                        42 Interactive began with a small group of people who cared deeply about good design and thoughtful technology. After years in fast agency environments where the craft was often overlooked, we wanted to build a studio that did things differently. A place where work is created with intention and clarity.
+                        42 Interactive began with a small group of people who cared deeply about good design and thoughtful technology. After years in fast agency environments where the craft was often overlooked, we wanted to build a company that did things differently. A place where work is created with intention and clarity.
                     </p>
                     <p class="history-text">
                         As we grew, we partnered with major organisations while staying true to that original focus on craft and purpose. We remained small enough to care about every detail and skilled enough to deliver work at a global standard. Today, that same commitment guides everything we make.

@@ -1,0 +1,115 @@
+---
+// "What we do" as a small flow diagram: problems flow into what we build,
+// and what we build connects out to the client's systems. The lines are drawn by script.
+interface Props {
+    problems: string[];
+    builds: string[];
+    connects: string[];
+}
+const { problems, builds, connects } = Astro.props;
+---
+
+<div class="wwd" data-wwd>
+    <svg class="wwd-lines" aria-hidden="true"></svg>
+
+    <div class="wwd-col wwd-col--in">
+        <h3 class="wwd-label">Problems we solve</h3>
+        <ul>
+            {problems.map((p) => <li class="wwd-node" data-side="in">{p}</li>)}
+        </ul>
+    </div>
+
+    <div class="wwd-hub" data-hub>
+        <span class="wwd-ring" aria-hidden="true"></span>
+        <h3 class="wwd-label wwd-label--hub">What we can build</h3>
+        <ul>
+            {builds.map((b) => <li>{b}</li>)}
+        </ul>
+    </div>
+
+    <div class="wwd-col wwd-col--out">
+        <h3 class="wwd-label">What it connects to</h3>
+        <ul>
+            {connects.map((c) => <li class="wwd-node" data-side="out">{c}</li>)}
+        </ul>
+    </div>
+</div>
+
+<script>
+    const NS = "http://www.w3.org/2000/svg";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll<HTMLElement>("[data-wwd]").forEach((root) => {
+        const svg = root.querySelector<SVGSVGElement>(".wwd-lines")!;
+        const hub = root.querySelector<HTMLElement>("[data-hub]")!;
+        const nodes = [...root.querySelectorAll<HTMLElement>(".wwd-node")];
+
+        const draw = () => {
+            svg.replaceChildren();
+            const stacked = getComputedStyle(root).gridTemplateColumns.trim().split(/\s+/).length === 1;
+            const base = root.getBoundingClientRect();
+            const h = hub.getBoundingClientRect();
+            svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+            const hubMid = h.top - base.top + h.height / 2;
+
+            nodes.forEach((node, i) => {
+                const r = node.getBoundingClientRect();
+                const incoming = node.dataset.side === "in";
+                const y = r.top - base.top + r.height / 2;
+                const x1 = incoming ? r.right - base.left : h.right - base.left;
+                const x2 = incoming ? h.left - base.left : r.left - base.left;
+                const y1 = incoming ? y : hubMid + (y - hubMid) * 0.25;
+                const y2 = incoming ? hubMid + (y - hubMid) * 0.25 : y;
+                const mid = (x1 + x2) / 2;
+                let d = `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`;
+                let ex = incoming ? x1 : x2;
+                let ey = incoming ? y1 : y2;
+
+                if (stacked) {
+                    // Narrow screens: one spine down the left edge, nodes branch off it
+                    const gx = 14;
+                    const hy = h.top - base.top + 44;
+                    const nl = r.left - base.left;
+                    const hl = h.left - base.left;
+                    d = incoming
+                        ? `M${nl},${y} C${gx + 18},${y} ${gx},${y + 6} ${gx},${y + 26} L${gx},${hy - 14} C${gx},${hy - 4} ${gx + 8},${hy} ${hl},${hy}`
+                        : `M${hl},${hy} C${gx + 8},${hy} ${gx},${hy + 4} ${gx},${hy + 14} L${gx},${y - 26} C${gx},${y - 6} ${gx + 18},${y} ${nl},${y}`;
+                    ex = nl;
+                    ey = y;
+                }
+
+                const path = document.createElementNS(NS, "path");
+                path.setAttribute("d", d);
+                path.setAttribute("class", "wwd-path");
+                svg.appendChild(path);
+
+                const end = document.createElementNS(NS, "circle");
+                end.setAttribute("cx", String(ex));
+                end.setAttribute("cy", String(ey));
+                end.setAttribute("r", "4");
+                end.setAttribute("class", "wwd-end");
+                svg.appendChild(end);
+
+                if (!reduce) {
+                    const dot = document.createElementNS(NS, "circle");
+                    dot.setAttribute("r", "3.2");
+                    dot.setAttribute("class", "wwd-dot");
+                    const m = document.createElementNS(NS, "animateMotion");
+                    m.setAttribute("dur", "3.6s");
+                    m.setAttribute("begin", `${(i * 0.55).toFixed(2)}s`);
+                    m.setAttribute("repeatCount", "indefinite");
+                    m.setAttribute("path", d);
+                    m.setAttribute("keyPoints", "0;1");
+                    m.setAttribute("keyTimes", "0;1");
+                    m.setAttribute("calcMode", "linear");
+                    dot.appendChild(m);
+                    svg.appendChild(dot);
+                }
+            });
+        };
+
+        draw();
+        new ResizeObserver(draw).observe(root);
+        document.fonts?.ready.then(draw);
+    });
+</script>

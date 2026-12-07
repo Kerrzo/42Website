@@ -1,0 +1,24 @@
+---
+// Puts a photo behind the section inside it, with a slow parallax and a dark
+// shade so the text on top stays readable. With no image it just renders the section.
+interface Props {
+    image?: string;
+    alt?: string;
+    hero?: boolean;
+}
+const { image, alt = "", hero = false } = Astro.props;
+---
+
+{
+    image ? (
+        <div class={`sp-photo${hero ? " sp-photo--hero" : ""}`} data-parallax>
+            <img class="sp-photo-img" src={image} alt={alt} loading="lazy" />
+            <div class="sp-photo-shade" aria-hidden="true" />
+            <div class="sp-photo-body">
+                <slot />
+            </div>
+        </div>
+    ) : (
+        <slot />
+    )
+}

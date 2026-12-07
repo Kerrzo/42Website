@@ -363,7 +363,7 @@
 }
 
 .checklist li::before {
-    content: '■';
+    content: '\25A0';
     color: #2a2afc;
     margin-right: 8px;
 }
@@ -513,3 +513,16 @@
 
 /* Decorative pieces (flock images, permit circle) reach past the edge; clip them so the page never scrolls sideways */
 .amica-page .main-content { overflow-x: clip; }
+
+.amica-walkthrough__more {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #2a2a2a;
+    max-width: 360px;
+    margin: 32px 0 0;
+}
+.amica-walkthrough__more a {
+    color: inherit;
+    text-decoration: underline;
+}

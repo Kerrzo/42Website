@@ -2,8 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
+import GradientBackground from "./GradientBackground.astro";
+import PhotoBackdrop from "./PhotoBackdrop.astro";
+import WhatWeDo from "./WhatWeDo.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
-import { breadcrumbGraph } from "../data/schema";
+import { breadcrumbGraph, serviceGraph } from "../data/schema";
+import { allWorkItems } from "../data/work";
 
 // One template for every industry page. Content lives in the page that uses it.
 interface Props {
@@ -20,6 +24,10 @@ interface Props {
     evidence: { name: string; text: string; href: string }[];
     services: { name: string; href: string }[];
     articleSlugs: string[];
+    // Optional prose sections, shown after "What It Connects To". Paragraphs may hold inline HTML links.
+    sections?: { id?: string; heading: string; paragraphs: string[]; cta?: string; callout?: boolean; feature?: { image: string; alt: string; flip?: boolean } }[];
+    // Optional photos shown behind a section. `target` is "problems", "connects" or a section id.
+    backdrops?: { target: string; image: string; alt: string }[];
 }
 
 const {
@@ -36,7 +44,19 @@ const {
     evidence,
     services,
     articleSlugs,
+    sections = [],
+    backdrops = [],
 } = Astro.props;
+
+const cards = sections.filter((sec) => sec.feature && !sec.callout);
+const photo = (target: string) => backdrops.find((b) => b.target === target);
+
+// Evidence links become the same cards as the Our Work page
+const workCards = evidence.map((e) => {
+    const slug = e.href.split("/").filter(Boolean).pop();
+    const item = allWorkItems.find((w) => w.slug === slug);
+    return { name: e.name, href: e.href, image: item?.image ?? "", alt: item?.alt ?? e.name };
+});
 
 const crumbs = [
     { name: "Home", path: "/" },
@@ -61,44 +81,74 @@ const articles = articleSlugs
     title={title}
     description={description}
     additionalStyles={["/css/service-pages.css"]}
-    bodyClass="sp-page"
-    jsonLd={breadcrumbGraph(crumbs)}
+    bodyClass="sp-page sp-has-bg"
+    jsonLd={[serviceGraph(path, [{ title: heading, text: lead }]), breadcrumbGraph(crumbs)]}
 >
+    <GradientBackground />
     <Header activePage="services" />
 
     <main class="main-content">
+        <PhotoBackdrop hero image={photo("hero")?.image} alt={photo("hero")?.alt}>
         <section class="sp-hero" data-theme="dark">
             <Breadcrumbs items={crumbs} />
             <p class="intro-label">Industry</p>
             <h1 class="sp-title">{heading}</h1>
             <p class="intro-text sp-lead">{lead}</p>
         </section>
+        </PhotoBackdrop>
 
-        <section class="sp-section" data-theme="dark">
-            <div class="sp-two">
-                <div>
-                    <h2>Problems we solve</h2>
-                    <ul class="sp-list">
-                        {problems.map((p) => <li>{p}</li>)}
-                    </ul>
-                </div>
-                <div>
-                    <h2>What we build</h2>
-                    <ul class="sp-list">
-                        {builds.map((b) => <li>{b}</li>)}
-                    </ul>
-                </div>
-            </div>
+        <section class="sp-section sp-what" id="what-we-do" data-theme="dark">
+            <h2 class="sp-h2">What We Do</h2>
+            <WhatWeDo problems={problems} builds={builds} connects={connects} />
         </section>
 
-        <section class="sp-section" data-theme="dark">
-            <h2 class="sp-h2">What It Connects To</h2>
-            <ul class="sp-list sp-centered">
-                {connects.map((c) => <li>{c}</li>)}
-            </ul>
+        <section class="sp-section sp-built-head" id="what-weve-built" data-theme="dark">
+            <h2 class="sp-h2">What We've Built</h2>
         </section>
 
-        <section class="sp-section" data-theme="dark">
+        {
+            cards.length > 0 && (
+                <section class="sp-section sp-cards-sec" data-theme="dark">
+                    <div class="sp-cards" data-cards>
+                        {cards.map((sec) => (
+                            <article class="sp-card" id={sec.id}>
+                                <div class="sp-card-media">
+                                    <img src={sec.feature!.image} alt={sec.feature!.alt} loading="lazy" />
+                                    <h3 class="sp-card-title">{sec.heading}</h3>
+                                </div>
+                                <div class="sp-card-body">
+                                    {sec.paragraphs.map((para) => (
+                                        <p set:html={para} />
+                                    ))}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )
+        }
+
+        {
+            sections.filter((sec) => !sec.callout && !sec.feature).map((sec) => (
+                <PhotoBackdrop image={photo(sec.id ?? "")?.image} alt={photo(sec.id ?? "")?.alt}>
+                <section class="sp-section sp-prose-sec" id={sec.id} data-theme="dark">
+                    <div class="sp-rows sp-prose">
+                        <div class="sp-row">
+                            <h3 class="sp-row-title">{sec.heading}</h3>
+                            <div>
+                                {sec.paragraphs.map((para) => (
+                                    <p class="sp-row-text" set:html={para} />
+                                ))}
+                                {sec.cta && <button class="footer-button sp-prose-cta" data-subject={`${crumbName} enquiry`}>{sec.cta}</button>}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </PhotoBackdrop>
+            ))
+        }
+
+        <section class="sp-section" id="results" data-theme="dark">
             <h2 class="sp-h2">The Results</h2>
             <div class="sp-stats" style={`--cols: ${stats.length}`}>
                 {
@@ -110,24 +160,41 @@ const articles = articleSlugs
                     ))
                 }
             </div>
-            <ul class="sp-rows">
+        </section>
+
+        {
+            sections.filter((sec) => sec.callout).map((sec) => (<section class="sp-section sp-callout-sec" id={sec.id} data-theme="dark">
+                        <div class="sp-callout">
+                            <h2 class="sp-callout-title">{sec.heading}</h2>
+                            {sec.paragraphs.map((para) => (
+                                <p class="sp-callout-text" set:html={para} />
+                            ))}
+                            {sec.cta && <button class="footer-button sp-prose-cta" data-subject={`${crumbName} enquiry`}>{sec.cta}</button>}
+                        </div>
+                    </section>
+            ))
+        }
+
+        {
+            cards.length === 0 && (
+        <section class="sp-section" id="case-studies" data-theme="dark">
+            <h2 class="sp-h2">Case Studies</h2>
+            <div class="work-grid sp-work-grid">
                 {
-                    evidence.map((e) => (
-                        <li class="sp-row">
-                            <h3 class="sp-row-title">
-                                <a href={e.href}>{e.name}</a>
-                            </h3>
-                            <div>
-                                <p class="sp-row-text" style="margin-top: 0;">{e.text}</p>
-                                <a class="sp-more" href={e.href} style="margin-top: 16px;">
-                                    Read the case study
-                                </a>
+                    workCards.map((c) => (
+                        <a href={c.href} class="work-card" style="text-decoration: none;">
+                            <div class="work-image-wrapper">
+                                <img src={c.image} alt={c.alt} class="work-image" loading="lazy" />
+                                <div class="work-overlay" />
                             </div>
-                        </li>
+                            <h3 class="work-title">{c.name}</h3>
+                        </a>
                     ))
                 }
-            </ul>
+            </div>
         </section>
+            )
+        }
 
         <section class="sp-section" data-theme="dark">
             <h2 class="sp-h2">Related Services</h2>
@@ -166,9 +233,56 @@ const articles = articleSlugs
                 Tell us what you need. We will tell you honestly what is possible
                 and what the first step would look like.
             </p>
-            <button class="footer-button">Let's Talk</button>
+            <button class="footer-button" data-subject={`${crumbName} enquiry`}>Let's Talk</button>
         </section>
     </main>
 
     <Footer />
+    <script>
+        // Slow parallax: each photo drifts a little against the scroll. Skipped for reduced motion.
+        const bands = document.querySelectorAll<HTMLElement>("[data-parallax]");
+        const features = document.querySelectorAll<HTMLElement>(".sp-card");
+        if ((bands.length || features.length) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            let ticking = false;
+            const update = () => {
+                ticking = false;
+                const vh = window.innerHeight;
+                bands.forEach((band) => {
+                    const img = band.querySelector("img");
+                    if (!img) return;
+                    const r = band.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > vh) return;
+                    const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+                    img.style.transform = `translate3d(0, ${(-p * r.height * 0.12).toFixed(1)}px, 0)`;
+                });
+            };
+            const updateFeatures = () => {
+                const vh = window.innerHeight;
+                features.forEach((card) => {
+                    const media = card.querySelector<HTMLElement>(".sp-card-media");
+                    const img = media?.querySelector("img");
+                    const title = media?.querySelector<HTMLElement>(".sp-card-title");
+                    if (!media || !img) return;
+                    const r = media.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > vh) return;
+                    const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+                    img.style.transform = `translate3d(0, ${(-p * r.height * 0.1).toFixed(1)}px, 0)`;
+                    if (title) title.style.transform = `translate3d(0, ${(-p * 28).toFixed(1)}px, 0)`;
+                });
+            };
+            const onScroll = () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(() => {
+                        update();
+                        updateFeatures();
+                    });
+                }
+            };
+            addEventListener("scroll", onScroll, { passive: true });
+            addEventListener("resize", onScroll);
+            update();
+            updateFeatures();
+        }
+    </script>
 </BaseLayout>

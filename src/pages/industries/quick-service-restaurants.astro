@@ -6,7 +6,7 @@ import IndustryPage from "../../components/IndustryPage.astro";
 
 <IndustryPage
     title="Restaurant Technology Development Partner | 42 Interactive"
-    description="42 Interactive builds online ordering, delivery, pickup and loyalty platforms for quick service restaurant brands, including Red Rooster, Oporto and Chicken Treat."
+    description="42 Interactive builds online ordering, delivery, pickup and loyalty platforms for restaurant brands, including Red Rooster, Oporto and Chicken Treat."
     heading="Technology for Quick Service Restaurants"
     path="/industries/quick-service-restaurants/"
     crumbName="Quick Service Restaurants"
@@ -43,7 +43,7 @@ import IndustryPage from "../../components/IndustryPage.astro";
     ]}
     evidence={[
         {
-            name: "Building Restaurants of The Future",
+            name: "Building Restaurants of the Future",
             text: "A scalable ecommerce platform for three major restaurant brands, built to handle millions of customers, with delivery, pickup, loyalty and payments.",
             href: "/what-we-do/building-restaurants-of-the-future/",
         },
@@ -51,6 +51,52 @@ import IndustryPage from "../../components/IndustryPage.astro";
     services={[
         { name: "Software Development", href: "/services/#software-development" },
         { name: "Interaction Design", href: "/services/#interaction-design" },
+    ]}
+    sections={[
+        {
+            id: "ordering-platform-replacement",
+            heading: "Replacing an online ordering platform across several restaurant brands",
+            paragraphs: [
+                "Replacing an ordering platform starts with understanding what already works. We map the journey from checkout to the restaurant, including delivery partners, pickup, payments, loyalty and customer data, then identify which connections can stay and which need to change.",
+                "For a restaurant group with several brands, this means reviewing the shared ordering services alongside each brand’s storefront, menus and collection options. We use that review to scope the migration, integration work and testing needed before rollout.",
+                'Our work with Craveable Brands connects ordering for Red Rooster, Oporto and Chicken Treat with delivery, pickup, payments and loyalty.',
+                '<a href="/what-we-do/building-restaurants-of-the-future/">See the Craveable Brands ordering case study</a>',
+            ],
+            feature: {
+                image: "/images/work/craveable/image-craveable-apps.webp",
+                alt: "Red Rooster ordering, payment and loyalty screens on phones",
+            },
+        },
+        {
+            id: "delivery-and-pickup",
+            heading: "Delivery and pickup that keep food hot",
+            paragraphs: [
+                "We connect delivery partners to the restaurant, so each order is released as the driver approaches the store. For Craveable Brands, this cut delivery time by 6 minutes.",
+                "We also build drive-thru, kerbside pickup and in-store contactless payment options, so customers can order and collect in the way that suits them.",
+                '<a href="/blog/enhancing-customer-experience-and-safety-red-rooster-pickup-options/">See the Red Rooster pickup options</a>',
+            ],
+            feature: {
+                image: "/images/work/craveable/image-craveable-delivery.webp",
+                alt: "A Red Rooster team member holding a takeaway bag at a kerbside pickup bay",
+            },
+        },
+        {
+            id: "talk-to-us",
+            callout: true,
+            heading: "Running a restaurant group or franchise?",
+            paragraphs: [
+                "We would like to hear about your ordering platform and your customer experience challenges. That might be moving to a new ordering platform, getting delivery and pickup working together, or connecting loyalty and payments across brands.",
+                "Tell us what slows your team down or costs you orders. We will say honestly what is possible and what a first step could look like.",
+            ],
+            cta: "Let's talk about your ordering platform",
+        },
+    ]}
+    backdrops={[
+        {
+            target: "hero",
+            image: "/images/work/craveable/image-craveable-hero.webp",
+            alt: "Red Rooster team members holding fried chicken outside a store",
+        },
     ]}
     articleSlugs={[
         "red-rosters-brand-merge",
