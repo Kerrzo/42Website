@@ -1,4 +1,5 @@
 ---
+import YouTubeFacade from "../../components/YouTubeFacade.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -118,12 +119,7 @@ import OtherWork from "../../components/OtherWork.astro";
              ======================================== -->
         <section class="nt-youtube" data-theme="dark">
             <div class="nt-youtube__video">
-                <iframe
-                    src="https://www.youtube.com/embed/m3aAV8N_Gc4?si=isK_CfAV0iUajSox"
-                    title="Innovate Pain Clinic by Neurotechnology"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen></iframe>
+                <YouTubeFacade id="m3aAV8N_Gc4" title="Innovate Pain Clinic by Neurotechnology" />
             </div>
         </section>
 

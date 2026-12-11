@@ -1,5 +1,17 @@
 ---
 import configData from "../data/config.json";
+import CookieBanner from "../components/CookieBanner.astro";
+// Self-hosted fonts (no request to Google before consent)
+import "@fontsource/montserrat/300.css";
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/inter/300.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/barlow-condensed/400.css";
 
 interface Props {
     title: string;
@@ -108,29 +120,66 @@ const gaId = (configData as any).googleAnalytics;
                 />
             ))
         }
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&family=Barlow+Condensed:wght@400&display=swap"
-            rel="stylesheet"
-        />
+
+        <script is:inline>
+            // Shared cookie-consent store (used here and in CookieBanner.astro).
+            // A choice expires after 12 months, then the banner asks again.
+            // Global Privacy Control (GPC) counts as Decline unless the visitor
+            // later accepts on purpose via "Cookie settings".
+            window.cookieConsent = {
+                KEY: "cookie-consent",
+                DATE: "cookie-consent-date",
+                MAX_AGE: 365 * 24 * 60 * 60 * 1000,
+                gpc: navigator.globalPrivacyControl === true,
+                get: function () {
+                    try {
+                        var v = localStorage.getItem(this.KEY);
+                        var t = Number(localStorage.getItem(this.DATE));
+                        if (!v) return null;
+                        if (!t || Date.now() - t > this.MAX_AGE) {
+                            localStorage.removeItem(this.KEY);
+                            localStorage.removeItem(this.DATE);
+                            return null;
+                        }
+                        return v;
+                    } catch (e) {
+                        return null;
+                    }
+                },
+                set: function (v) {
+                    try {
+                        localStorage.setItem(this.KEY, v);
+                        localStorage.setItem(this.DATE, String(Date.now()));
+                    } catch (e) {}
+                },
+            };
+        </script>
         {
             gaId && (
-                <>
-                    <script
-                        async
-                        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-                    />
-                    <script
-                        is:inline
-                        define:vars={{ gaId }}
-                    >
+                <script is:inline define:vars={{ gaId }}>
+                    // Google Analytics loads only after the visitor accepts cookies
+                    // (see CookieBanner.astro). No consent = no GA request at all.
+                    window.__gaId = gaId;
+                    window.loadAnalytics = function () {
+                        window["ga-disable-" + gaId] = false;
+                        if (window.__gaLoaded) return;
+                        window.__gaLoaded = true;
+                        var s = document.createElement("script");
+                        s.async = true;
+                        s.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+                        document.head.appendChild(s);
                         window.dataLayer = window.dataLayer || [];
-                        function gtag(){dataLayer.push(arguments);}
-                        gtag('js', new Date());
-                        gtag('config', gaId);
-                    </script>
-                </>
+                        window.gtag = function () { window.dataLayer.push(arguments); };
+                        window.gtag("js", new Date());
+                        // No Google Ads: turn off ad features and the ads cookie (_gcl_au)
+                        window.gtag("config", gaId, {
+                            allow_google_signals: false,
+                            allow_ad_personalization_signals: false,
+                            conversion_linker: false,
+                        });
+                    };
+                    if (window.cookieConsent.get() === "granted") window.loadAnalytics();
+                </script>
             )
         }
     </head>
@@ -150,6 +199,8 @@ const gaId = (configData as any).googleAnalytics;
                     allowfullscreen></iframe>
             </div>
         </div>
+
+        <CookieBanner />
 
         <!-- JavaScript -->
         <script is:inline src={`${baseUrl}js/header.js`}></script>

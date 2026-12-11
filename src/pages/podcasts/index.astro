@@ -120,7 +120,7 @@ const podcasts = [...configData.podcasts]
                             >
                                 <div class="podcast-card-image-wrapper">
                                     <img
-                                        src={podcast.thumbnail || `https://img.youtube.com/vi/${podcast.id}/hqdefault.jpg`}
+                                        src={podcast.thumbnail || `/images/youtube/${podcast.id}.webp`}
                                         alt={podcast.title}
                                         class="podcast-image"
                                         data-video-id={podcast.id}

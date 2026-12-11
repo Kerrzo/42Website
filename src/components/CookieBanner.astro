@@ -1,0 +1,161 @@
+---
+// Cookie consent banner. Choice is stored via window.cookieConsent (BaseLayout):
+// "granted" | "denied", expires after 12 months; GPC = Decline by default.
+// Analytics loads only on "granted" (see BaseLayout).
+// Any element with [data-cookie-settings] reopens the banner.
+---
+
+<div
+    id="cookie-banner"
+    class="cookie-banner"
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie consent"
+    hidden
+>
+    <p class="cookie-banner-text">
+        We use analytics cookies only if you accept.
+        <a href="/privacy/#cookies">Privacy policy</a>
+    </p>
+    <div class="cookie-banner-actions">
+        <button type="button" class="cookie-btn cookie-btn--decline" data-cookie-choice="denied">
+            Decline
+        </button>
+        <button type="button" class="cookie-btn cookie-btn--accept" data-cookie-choice="granted">
+            Accept
+        </button>
+    </div>
+</div>
+
+<script is:inline>
+    (function () {
+        var consent = window.cookieConsent; // defined in BaseLayout <head>
+        var banner = document.getElementById("cookie-banner");
+        if (!banner || !consent) return;
+
+        function clearGaCookies() {
+            var host = location.hostname.replace(/^www\./, "");
+            document.cookie.split(";").forEach(function (c) {
+                var name = c.split("=")[0].trim();
+                if (name.indexOf("_ga") !== 0 && name.indexOf("_gcl") !== 0) return;
+                ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
+                    document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+                });
+            });
+        }
+
+        function choose(value) {
+            consent.set(value);
+            banner.hidden = true;
+            if (value === "granted") {
+                if (window.loadAnalytics) window.loadAnalytics();
+            } else {
+                if (window.__gaId) window["ga-disable-" + window.__gaId] = true;
+                clearGaCookies();
+                if (window.__gaLoaded) location.reload();
+            }
+        }
+
+        banner.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-cookie-choice]");
+            if (btn) choose(btn.getAttribute("data-cookie-choice"));
+        });
+
+        document.addEventListener("click", function (e) {
+            if (e.target.closest("[data-cookie-settings]")) {
+                e.preventDefault();
+                banner.hidden = false;
+            }
+        });
+
+        var stored = consent.get();
+        if (stored === "denied" || (!stored && consent.gpc)) clearGaCookies();
+        // Ask only when there is no valid choice and no GPC signal.
+        if (!stored && !consent.gpc) banner.hidden = false;
+    })();
+</script>
+
+<style is:global>
+    .cookie-banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: 12px var(--page-margin, 20px);
+        background: rgba(2, 0, 45, 0.96);
+        border-top: 1px solid rgba(185, 200, 242, 0.2);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+    }
+
+    .cookie-banner[hidden] {
+        display: none;
+    }
+
+    .cookie-banner-text {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: #ffffff;
+    }
+
+    .cookie-banner-text a {
+        margin-left: 6px;
+        color: #ffffff;
+        text-decoration: underline;
+        white-space: nowrap;
+    }
+
+    .cookie-banner-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .cookie-btn {
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cookie-btn--decline {
+        background: transparent;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .cookie-btn--decline:hover {
+        border-color: #ffffff;
+    }
+
+    .cookie-btn--accept {
+        background: var(--accent-blue, #2a2afc);
+        color: #ffffff;
+        border: 1px solid transparent;
+    }
+
+    .cookie-btn--accept:hover {
+        background: #3d3dff;
+    }
+
+    @media (max-width: 600px) {
+        .cookie-banner {
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .cookie-banner-text {
+            font-size: 13px;
+        }
+    }
+</style>

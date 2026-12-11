@@ -53,6 +53,39 @@
                 </a>
             </div>
             <p class="footer-copyright">© 42 Interactive Pty Ltd</p>
+            <p class="footer-legal">
+                <a href="/privacy/">Privacy Policy</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-cookie-settings>Cookie settings</button>
+            </p>
         </div>
     </div>
 </footer>
+
+<style>
+    .footer-legal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-legal a,
+    .footer-legal button {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .footer-legal a:hover,
+    .footer-legal button:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+</style>

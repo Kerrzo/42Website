@@ -1,0 +1,380 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const lastUpdated = "11 December 2026";
+
+const aiPolicy = [
+    "We may use AI tools to support our work.",
+    "We use these tools within the scope of our client contracts and approvals.",
+    "We follow agreed privacy, confidentiality and security requirements.",
+    "We only process client information in AI tools where authorised.",
+    "Our team reviews AI-assisted work before delivery.",
+    "We remain responsible for the quality of our work.",
+    "Where AI supports significant decisions about individuals, we work with the client to assess privacy and disclosure requirements.",
+];
+---
+
+<BaseLayout
+    title="Privacy Policy - 42 Interactive"
+    description="How 42 Interactive collects, uses and protects personal information, including our cookie and AI use policies."
+>
+    <Header activePage="none" />
+
+    <main class="main-content">
+        <section class="policy-hero" data-theme="dark">
+            <div class="policy-hero-inner">
+                <p class="intro-label">Legal</p>
+                <h1 class="policy-title">Privacy Policy</h1>
+                <p class="policy-date">Last updated {lastUpdated}</p>
+            </div>
+        </section>
+
+        <section class="policy-wrapper" data-theme="light">
+            <article class="policy-content">
+
+                <p>
+                    42 Interactive Pty Ltd ("we", "us") respects your privacy.
+                    This policy explains what personal information we collect
+                    through this website and in our work, how we use it, and
+                    the choices you have. We handle personal information in line
+                    with the <em>Privacy Act 1988</em> (Cth) and the Australian
+                    Privacy Principles.
+                </p>
+
+                <nav class="policy-toc" aria-label="On this page">
+                    <ul>
+                        <li><a href="#what-we-collect">What we collect</a></li>
+                        <li><a href="#cookies">Cookies and analytics</a></li>
+                        <li><a href="#third-parties">Third-party services</a></li>
+                        <li><a href="#how-we-use">How we use and share information</a></li>
+                        <li><a href="#security">Storage and security</a></li>
+                        <li><a href="#your-rights">Access, correction and complaints</a></li>
+                        <li><a href="#ai-use-policy">AI use policy</a></li>
+                        <li><a href="#contact">Contact us</a></li>
+                    </ul>
+                </nav>
+
+                <section class="policy-section" id="what-we-collect">
+                    <h2>What we collect</h2>
+                    <ul>
+                        <li>
+                            <strong>Information you give us.</strong> When you
+                            email us or talk to us about a project, we collect
+                            your name, email address, company and anything you
+                            choose to share.
+                        </li>
+                        <li>
+                            <strong>Usage information.</strong> If you accept
+                            analytics cookies, we collect information about how
+                            you use the site: pages viewed, time on page,
+                            approximate location (city or country), device and
+                            browser type, and how you arrived at the site.
+                        </li>
+                    </ul>
+                    <p>
+                        We do not sell personal information. We do not use this
+                        site to collect sensitive information.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="cookies">
+                    <h2>Cookies and analytics</h2>
+                    <p>
+                        Cookies are small files that a website stores in your
+                        browser. We use one type of optional cookie.
+                    </p>
+                    <div class="policy-table-wrap">
+                        <table class="policy-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Provider</th>
+                                    <th scope="col">Purpose</th>
+                                    <th scope="col">Default</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Analytics (<code>_ga</code>, <code>_ga_*</code>)</td>
+                                    <td>Google Analytics</td>
+                                    <td>Measure visits and see which content is useful. The cookie lasts up to 2 years. Google keeps the analytics data for up to 14 months.</td>
+                                    <td>Off until you accept</td>
+                                </tr>
+                                <tr>
+                                    <td>Your cookie choice</td>
+                                    <td>42 Interactive (browser storage)</td>
+                                    <td>Remember if you accepted or declined, so we do not ask on every page.</td>
+                                    <td>Set when you choose</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        Google Analytics does not load until you select
+                        <strong>Accept</strong> on the cookie banner. If you
+                        select <strong>Decline</strong>, no analytics data is
+                        sent. We keep your choice for 12 months, then ask
+                        again. If your browser sends a
+                        <a href="https://globalprivacycontrol.org/" target="_blank" rel="noopener noreferrer">Global Privacy Control</a>
+                        signal, we treat it as Decline and do not show the
+                        banner. We do not use Google advertising features. You
+                        can change your choice at any time:
+                    </p>
+                    <p>
+                        <button type="button" class="policy-button" data-cookie-settings>
+                            Change cookie settings
+                        </button>
+                    </p>
+                    <p>
+                        You can also block or delete cookies in your browser
+                        settings, or use the
+                        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out add-on</a>.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="third-parties">
+                    <h2>Third-party services</h2>
+                    <ul>
+                        <li>
+                            <strong>Hosting.</strong> This site is hosted on
+                            GitHub Pages (GitHub, Inc., United States). GitHub
+                            logs visitor IP addresses for security, under the
+                            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.
+                        </li>
+                        <li>
+                            <strong>Fonts.</strong> We host our fonts on our own
+                            server. Loading them sends no data to third parties.
+                        </li>
+                        <li>
+                            <strong>YouTube.</strong> Some pages show YouTube
+                            videos. We show a preview image from our own server.
+                            The YouTube player loads only when you click play, in
+                            privacy-enhanced mode (<code>youtube-nocookie.com</code>).
+                            From then on, Google receives your IP address and
+                            YouTube's own privacy policy applies.
+                        </li>
+                        <li>
+                            <strong>Social links.</strong> Links to LinkedIn,
+                            Instagram and YouTube take you to those sites, where
+                            their own privacy policies apply.
+                        </li>
+                    </ul>
+                    <p>
+                        Google and GitHub may store and process data outside
+                        Australia, including in the United States. See
+                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="how-we-use">
+                    <h2>How we use and share information</h2>
+                    <ul>
+                        <li>To reply to your enquiry and deliver our services.</li>
+                        <li>To improve our website and content.</li>
+                        <li>To meet our legal obligations.</li>
+                    </ul>
+                    <p>
+                        We share personal information only with service
+                        providers that help us run our business, such as email
+                        and hosting providers, or where the law requires it.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="security">
+                    <h2>Storage and security</h2>
+                    <p>
+                        We take reasonable steps to protect personal information
+                        from misuse, loss and unauthorised access. We keep it
+                        only for as long as we need it, then delete or
+                        de-identify it.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="your-rights">
+                    <h2>Access, correction and complaints</h2>
+                    <p>
+                        You can ask to see or correct the personal information
+                        we hold about you. Email us and we will reply within
+                        30 days.
+                    </p>
+                    <p>
+                        If you have a privacy complaint, contact us first. If
+                        you are not satisfied with our response, you can contact
+                        the
+                        <a href="https://www.oaic.gov.au/privacy/privacy-complaints" target="_blank" rel="noopener noreferrer">Office of the Australian Information Commissioner (OAIC)</a>.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="ai-use-policy">
+                    <h2>AI use policy</h2>
+                    <ul>
+                        {aiPolicy.map((item) => <li>{item}</li>)}
+                    </ul>
+                </section>
+
+                <section class="policy-section" id="contact">
+                    <h2>Contact us</h2>
+                    <p>
+                        For privacy questions or requests, email
+                        <a href="mailto:hello@42interactive.com">hello@42interactive.com</a>.
+                    </p>
+                    <p>
+                        We may update this policy from time to time. The date at
+                        the top shows the latest version.
+                    </p>
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <Footer />
+</BaseLayout>
+
+<style>
+    .policy-wrapper {
+        width: 100%;
+        background-color: #ffffff;
+    }
+
+    .policy-hero {
+        width: 100%;
+        background:
+            radial-gradient(circle at 100% 0%, rgba(42, 42, 252, 0.45), rgba(42, 42, 252, 0) 55%),
+            #02002d;
+    }
+
+    .policy-hero-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 200px var(--page-margin, 20px) 80px;
+    }
+
+    .policy-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 80px var(--page-margin, 20px) 120px;
+        font-size: 18px;
+        line-height: 1.8;
+        color: #0e1026;
+    }
+
+    .policy-content p,
+    .policy-content li,
+    .policy-content td,
+    .policy-content th {
+        color: #0e1026;
+    }
+
+    .policy-content p {
+        margin: 0 0 20px;
+    }
+
+    .policy-content a {
+        color: var(--accent-blue, #2a2afc);
+        text-decoration: underline;
+    }
+
+    .policy-title {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 12px 0;
+        color: #ffffff;
+    }
+
+    .policy-date {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+    }
+
+    .policy-toc {
+        margin: 40px 0 0;
+        padding: 24px 32px;
+        border-radius: 8px;
+        background: #f4f5fb;
+    }
+
+    .policy-toc ul {
+        margin: 0;
+        padding-left: 20px;
+        list-style: disc;
+    }
+
+    .policy-section h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 56px 0 20px;
+        color: #0e1026;
+        scroll-margin-top: 120px;
+    }
+
+    .policy-section {
+        scroll-margin-top: 120px;
+    }
+
+    .policy-section ul {
+        margin: 0 0 20px;
+        padding-left: 30px;
+        list-style: disc;
+    }
+
+    .policy-section li {
+        margin-bottom: 10px;
+    }
+
+    .policy-table-wrap {
+        overflow-x: auto;
+        margin: 0 0 24px;
+    }
+
+    .policy-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .policy-table th,
+    .policy-table td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 16px 12px 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .policy-table th {
+        font-weight: 600;
+    }
+
+    .policy-button {
+        padding: 12px 24px;
+        border-radius: 30px;
+        border: none;
+        background: var(--accent-blue, #2a2afc);
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .policy-button:hover {
+        background: #3d3dff;
+    }
+
+    @media (max-width: 768px) {
+        .policy-hero-inner {
+            padding: 140px var(--page-margin, 20px) 48px;
+        }
+
+        .policy-content {
+            padding: 48px var(--page-margin, 20px) 80px;
+        }
+
+        .policy-title {
+            font-size: 40px;
+        }
+    }
+</style>

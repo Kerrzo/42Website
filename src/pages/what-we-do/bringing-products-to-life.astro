@@ -4,6 +4,10 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import CaseFacts from "../../components/CaseFacts.astro";
 import OtherWork from "../../components/OtherWork.astro";
+import "@fontsource/open-sans/300.css";
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/500.css";
+import "@fontsource/open-sans/600.css";
 
 // Get the model ID from URL params, default to FA711ST
 const urlParams = Astro.url.searchParams;
@@ -17,7 +21,7 @@ const modelId = urlParams.get("id") || "FA711ST";
     additionalStyles={[
         "/css/latham.css",
         "/css/latham-ar.css",
-        "https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css",
+        "/latham-ar/vendor/bootstrap-5.2.2.min.css",
     ]}
 >
     <Header activePage="what-we-do" />
@@ -339,14 +343,8 @@ const modelId = urlParams.get("id") || "FA711ST";
                 window.history.replaceState({}, "", url);
             }
         </script>
-        <script
-            is:inline
-            src="https://unpkg.com/focus-visible@5.0.2/dist/focus-visible.js"
-            defer></script>
-        <script
-            is:inline
-            src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"
-        ></script>
+        <!-- Local copy of qrcodejs (MIT): no third-party request -->
+        <script is:inline src="/latham-ar/vendor/qrcode.min.js"></script>
         <script type="module" is:inline src="/latham-ar/model-viewer.js"
         ></script>
         <script is:inline src="/latham-ar/mv.js"></script>

@@ -1,0 +1,108 @@
+---
+// Click-to-load YouTube video. Shows a local thumbnail
+// (/images/youtube/<id>-video.webp) and loads the youtube-nocookie player
+// only when the visitor clicks play, so no request goes to Google before that.
+// Place it where the <iframe> was: it fills its (positioned, 16:9) parent.
+interface Props {
+    id: string;
+    title: string;
+    /** Start time in seconds. */
+    start?: number;
+}
+
+const { id, title, start } = Astro.props;
+---
+
+<button
+    type="button"
+    class="yt-facade"
+    data-yt-id={id}
+    data-yt-title={title}
+    data-yt-start={start}
+    aria-label={`Play video: ${title}`}
+>
+    <img src={`/images/youtube/${id}-video.webp`} alt="" loading="lazy" decoding="async" />
+    <span class="yt-facade-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+    </span>
+</button>
+
+<script>
+    document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".yt-facade");
+        if (!btn) return;
+        const { ytId, ytTitle, ytStart } = btn.dataset;
+        const params = new URLSearchParams({ autoplay: "1", rel: "0" });
+        if (ytStart) params.set("start", ytStart);
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?${params}`;
+        iframe.title = ytTitle || "YouTube video";
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.setAttribute("frameborder", "0");
+        btn.replaceWith(iframe);
+    });
+</script>
+
+<style is:global>
+    .yt-facade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: #000;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .yt-facade img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        transition: opacity 0.3s ease;
+    }
+
+    .yt-facade-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80px;
+        height: 80px;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(2, 0, 45, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: #ffffff;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .yt-facade-play svg {
+        margin-left: 4px;
+    }
+
+    .yt-facade:hover .yt-facade-play,
+    .yt-facade:focus-visible .yt-facade-play {
+        background: var(--accent-blue, #2a2afc);
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .yt-facade:hover img {
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .yt-facade-play {
+            width: 60px;
+            height: 60px;
+        }
+    }
+</style>

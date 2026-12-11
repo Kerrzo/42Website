@@ -185,6 +185,7 @@
 }
 
 .bovr-youtube__video {
+    position: relative;
     width: 100%;
     max-width: none;
     aspect-ratio: 16 / 9;

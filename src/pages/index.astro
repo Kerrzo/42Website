@@ -347,7 +347,7 @@ const formatDate = (dateString: string) => {
                                 >
                                     <div class="youtube-thumbnail">
                                         <img loading="lazy" decoding="async"
-                                            src={podcast.thumbnail || `https://img.youtube.com/vi/${podcast.id}/hqdefault.jpg`}
+                                            src={podcast.thumbnail || `/images/youtube/${podcast.id}.webp`}
                                             alt={podcast.title}
                                             class="podcast-image"
                                             data-video-id={podcast.id}

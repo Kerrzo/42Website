@@ -49,7 +49,7 @@
             if (!videoId || videoId.trim() === '') {
                 return; // Don't open if no valid video ID
             }
-            const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
             player.src = embedUrl;
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden'; // Disable scroll
@@ -73,79 +73,7 @@
         });
     };
 
-    /**
-     * Load YouTube Video Metadata
-     * Fetches video titles using YouTube oEmbed API
-     */
-    App.loadYouTubeMetadata = async function() {
-        const videoCards = document.querySelectorAll('.youtube-video-card');
-        
-        videoCards.forEach(async (card) => {
-            const videoId = card.getAttribute('data-video-id');
-            if (!videoId) return;
-            
-            const titleElement = card.querySelector('.podcast-title');
-            const dateElement = card.querySelector('.podcast-date');
-            const thumbnailImg = card.querySelector('.podcast-image');
-            
-            // Setup thumbnail fallback
-            if (thumbnailImg) {
-                App.setupThumbnailFallback(thumbnailImg, videoId);
-            }
-            
-            try {
-                // Use YouTube oEmbed API to get video title
-                const response = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    
-                    // Update title
-                    if (titleElement && data.title) {
-                        titleElement.textContent = data.title;
-                    }
-                    
-                    // Date is set from config.json, not from YouTube API
-                }
-            } catch (error) {
-                console.error(`Error fetching video metadata for ${videoId}:`, error);
-            }
-        });
-    };
-
-    /**
-     * Setup thumbnail fallback for YouTube images
-     * Tries different quality levels if maxresdefault fails
-     */
-    App.setupThumbnailFallback = function(imgElement, videoId) {
-        // Get current src to determine what we've already tried
-        const currentSrc = imgElement.src;
-        const thumbnailQualities = [
-            'maxresdefault.jpg',  // 1920x1080 (best quality, may not exist)
-            'sddefault.jpg',      // 640x480 (more reliable)
-            'mqdefault.jpg',      // 320x180
-            'default.jpg'         // 120x90 (always exists)
-        ];
-        
-        // Determine starting index based on current src
-        let currentQualityIndex = -1;
-        if (currentSrc.includes('hqdefault.jpg')) {
-            // If we started with hqdefault, try maxresdefault next, then others
-            currentQualityIndex = -1; // Will be 0 after increment
-        } else if (currentSrc.includes('maxresdefault.jpg')) {
-            currentQualityIndex = 0; // Already tried maxresdefault
-        }
-        
-        imgElement.addEventListener('error', function() {
-            currentQualityIndex++;
-            
-            if (currentQualityIndex < thumbnailQualities.length) {
-                const newQuality = thumbnailQualities[currentQualityIndex];
-                this.src = `https://img.youtube.com/vi/${videoId}/${newQuality}`;
-            } else {
-                console.error(`All thumbnail qualities failed for video: ${videoId}`);
-            }
-        });
-    };
+    // Thumbnails are local files (/images/youtube/<id>.webp) and titles come
+    // from config.json, so no request goes to YouTube until a video is played.
 })();
 
